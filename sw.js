@@ -1,5 +1,5 @@
 // echocc00 service worker — cache strategy
-const VERSION = 'v15-2026-11-20';
+const VERSION = 'v16-2026-11-22';
 const CACHE_STATIC = `echocco-static-${VERSION}`;
 const CACHE_RUNTIME = `echocco-runtime-${VERSION}`;
 
