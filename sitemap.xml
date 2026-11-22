@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.echocco.com/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/"/>
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://www.echocco.com/projects/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/"/>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://www.echocco.com/projects/secsight/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/secsight/"/>
@@ -91,7 +91,7 @@
   </url>
   <url>
     <loc>https://www.echocco.com/projects/hydro-fork/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/hydro-fork/"/>
@@ -105,13 +105,13 @@
   </url>
   <url>
     <loc>https://www.echocco.com/projects/strixoc/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.echocco.com/zh/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/"/>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://www.echocco.com/zh/projects/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/"/>
@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://www.echocco.com/zh/projects/secsight/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/secsight/"/>
@@ -199,7 +199,7 @@
   </url>
   <url>
     <loc>https://www.echocco.com/zh/projects/hydro-fork/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/hydro-fork/"/>

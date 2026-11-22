@@ -136,7 +136,9 @@
 
       <h2 class="proj-h2" data-reveal="curtain">## 概览</h2>
 
-      <div class="proj-desc"><p>SecSight 是一个面向中小型 SOC 团队的 AI 驱动安全运营平台,这些团队无法维持 7x24 的检测与响应能力。它把多代理 SecOps Copilot 与自动处置 SOAR 引擎结合,让常规事件(钓鱼分诊、误报清理、IOC 富化)按预设的自主性等级自动处理,复杂的才进入人工审核队列。</p></div>
+      <div class="proj-desc"><p>SecSight 是一个面向中小型 SOC 团队的 AI 驱动安全运营平台,这些团队无法维持 7x24 的检测与响应能力。它把多代理 SecOps Copilot 与自动处置 SOAR 引擎结合,让常规事件(钓鱼分诊、误报清理、IOC 富化)按预设的自主性等级自动处理,复杂的才进入人工审核队列。</p>
+
+        <p>度量依据:项目定义了一套 200 条告警的评测集(100 条真阳性 / 100 条误报,分析师标注),五项指标 —— TP 召回率、误报率、TTP F1、JSON 合规率、幻觉率。上面的两个百分比是针对该评测集的<strong>设计目标值</strong>,评测本身尚未跑过。</p></div>
 
 
 
@@ -216,7 +218,7 @@
 
                 <div class="impact-metric-value"><span class="arrow-down">↓</span>80%</div>
 
-                <div class="impact-metric-label">L0–L2 分流时间</div>
+                <div class="impact-metric-label">L0–L2 分流时间（目标值）</div>
 
               </div>
 
@@ -280,7 +282,7 @@
 
                 <div class="impact-metric-value"><span class="arrow-down">↓</span>60%</div>
 
-                <div class="impact-metric-label">噪声信号比</div>
+                <div class="impact-metric-label">噪声信号比（目标值）</div>
 
               </div>
 
