@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>Asset Workbench — Turn every project's lessons into the next project's starting point — echocc00</title>
+
+<meta name="description" content="An AI development asset workbench - dissect, hand over, verify, consolidate - where methods, decisions and lessons are stored as versioned assets and...">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/projects/asset-workbench/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/asset-workbench/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/asset-workbench/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/projects/asset-workbench/">
+
+<meta property="og:title" content="Asset Workbench — Turn every project's lessons into the next project's starting point — echocc00">
+
+<meta property="og:description" content="An AI development asset workbench - dissect, hand over, verify, consolidate - where methods, decisions and lessons are stored as versioned assets and...">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/asset-workbench.png">
+
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="Asset Workbench — Turn every project's lessons into the next project's starting point — echocc00">
+
+<meta name="twitter:description" content="An AI development asset workbench - dissect, hand over, verify, consolidate - where methods, decisions and lessons are stored as versioned assets and...">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/asset-workbench.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/">home</a>
+
+      <a class="nav-link active" href="/projects/">projects</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/zh/projects/asset-workbench/" class="" hreflang="zh-CN">中文</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--assetworkbench">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /projects/asset-workbench/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">Asset Workbench</h1>
+
+    <p class="proj-tagline">Turn every project's lessons into the next project's starting point</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>proprietary</span>
+
+      <span class="dot"></span>
+
+      internal build
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>The workbench holds four kinds of thing - method assets, decisions, evidence and lessons - and moves them up a ladder. A lesson starts as a draft; it becomes a candidate once its five fields are complete; it reaches the verified tiers only after a real project has cited it and a human has supplied a counter-example. Nothing is promoted automatically, because a method that has never been argued with is not a method, it is an opinion. On top of the store sit five agent skills - review, dissect, research, task, ship - each one a procedure rather than a prompt, plus an MCP server with eleven tools so any agent can write into the same store, and a Next.js dashboard over a Drizzle and SQLite store with vector retrieval on top.</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">Product impact</span>
+
+            <h2>Pain → Solution → Value</h2>
+
+            <p>Every team has the same experience: an expensive lesson, learned once, written down in a chat log nobody opens again. The workbench treats that as an asset-management problem - the lesson has a lifecycle, a promotion rule and a place it can be found, instead of a habit that depends on someone remembering.</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Lessons die in the chat log</div>
+
+                  <div class="impact-cell-sub">The fix is found once, then forgotten.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Assets with a ladder</div>
+
+                  <div class="impact-cell-sub">Draft to candidate to verified, only by reference.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">L1→L4</div>
+
+                <div class="impact-metric-label">Promotion ladder with a human counter-example gate</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">The same question, a new project</div>
+
+                  <div class="impact-cell-sub">The answer exists somewhere already.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Retrieval over the store</div>
+
+                  <div class="impact-cell-sub">Vector search across methods and decisions.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">57</div>
+
+                <div class="impact-metric-label">Test cases over the store and its workflows</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Every agent keeps its own notes</div>
+
+                  <div class="impact-cell-sub">No memory shared between sessions.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">One store, many agents</div>
+
+                  <div class="impact-cell-sub">Eleven MCP tools read and write the same place.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">11</div>
+
+                <div class="impact-metric-label">MCP tools for reading and writing assets</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>What changes for the team</h3>
+
+            <p>The same loop, one column at a time - what scattered knowledge looks like, what the store does about it, and what a new project inherits.</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                Pain</div>
+
+              <h3 class="impact-card-title">
+
+                Scattered, unversioned and unverified</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Four different kinds of knowledge - methods, decisions, evidence, lessons - live in four different places: a doc, a chat, a ticket and someone's head.</li>
+
+                <li>None of them carry a version, so a method change cannot be compared against what it replaced.</li>
+
+                <li>None of them carry evidence, so nobody can tell which ones were ever tested against a real project.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">4</div>
+
+                <div class="impact-card-metric-label">Kinds of knowledge that used to live apart</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                Solution</div>
+
+              <h3 class="impact-card-title">
+
+                One store, with a promotion ladder instead of a pile</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Five skills - review, dissect, research, task, ship - are procedures with their own steps and output contract, not prompts to be improvised.</li>
+
+                <li>The ladder is enforced in code: a draft cannot become a candidate with missing fields, and cannot become verified without a citation plus a human counter-example.</li>
+
+                <li>The MCP server gives any agent eleven tools to write into the same store, so the agent's output becomes the team's asset instead of another chat log.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">5</div>
+
+                <div class="impact-card-metric-label">Skills, each one a procedure rather than a prompt</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                Value</div>
+
+              <h3 class="impact-card-title">
+
+                The next project starts at the last project's finish line</h3>
+
+              <ul class="impact-card-list">
+
+                <li>A new project opens by retrieving the verified assets relevant to it, instead of rediscovering the same mistake.</li>
+
+                <li>When a method is promoted, the promotion itself is evidence - a citation and a counter-example are attached to it.</li>
+
+                <li>Nothing reaches the top of the ladder without a real use behind it, so the store stays trustworthy rather than merely large.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">0</div>
+
+                <div class="impact-card-metric-label">Assets promoted without a citation or a counter-example</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/asset-workbench.svg" alt="Asset Workbench architecture: agent skills for review, dissect, research and task feed an MCP server with eleven tools, writing into a store of method assets, decisions, evidence and lessons organised as a four-level promotion ladder, read back through vector retrieval into a dashboard" width="900" height="520" loading="lazy">
+
+        <figcaption>Nothing is promoted without a real use behind it</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">Five agent skills</div><div class="proj-feat-desc">Review, dissect, research, task and ship - each a fixed procedure with its own output contract.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">MCP write path</div><div class="proj-feat-desc">Eleven tools let any agent record a lesson, a dissection or an evidence list into the shared store.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">Promotion ladder</div><div class="proj-feat-desc">L1 draft to L4 verified, with a human counter-example required before anything is promoted.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">Retrieval</div><div class="proj-feat-desc">Vector search across methods, decisions and lessons, so an agent starts from what is already known.</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/asset-workbench.gif" type="image/gif">
+
+            <img src="/assets/demos/asset-workbench.svg" alt="Asset Workbench runtime demo" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>Asset Workbench - one cycle: dissect, write the lesson, cite it, promote it</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">5 agent skills, each one a procedure rather than a prompt</li>
+
+        <li data-reveal="rise" style="--i:1;">11 MCP tools for reading and writing assets</li>
+
+        <li data-reveal="rise" style="--i:2;">57 test cases over the store, the ladder and the workflows</li>
+
+        <li data-reveal="rise" style="--i:3;">L1 draft to L4 verified, promotion gated on citation plus counter-example</li>
+
+        <li data-reveal="rise" style="--i:4;">4 asset kinds: methods, decisions, evidence, lessons</li>
+
+        <li data-reveal="rise" style="--i:5;">Next.js dashboard over Drizzle and SQLite with vector retrieval</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">at a glance</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>proprietary</dd>
+
+          <dt>category</dt><dd>workflow</dd>
+
+          <dt>source</dt><dd>internal build</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">stack</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>typescript</span><span>next.js</span></span>
+
+          <span class="pill sep><span>drizzle</span><span>sqlite</span></span>
+
+          <span class="pill sep><span>mcp</span><span>vector</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## more from me</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/projects/fde-clarify/">→ FDE Clarify</a></li>
+
+          <li><a href="/projects/recruiting-coach/">→ Recruiting Coach</a></li>
+
+          <li><a href="/projects/netsage/">→ NetSage</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>Built and maintained by echocc00</span><span>Shanghai</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/">home</a>
+
+      <a href="/projects/">projects</a>
+
+
+      <a href="/now/" >now</a>
+
+
+      <a href="/uses/" >uses</a>
+
+
+      <a href="/colophon/" >colophon</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>

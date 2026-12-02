@@ -1,0 +1,51 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+  <defs>
+    <style>
+      .d-bg { fill: #0a0a0a; }
+      .d-panel { fill: #111113; stroke: #1f1f23; }
+      .d-title { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 11px; letter-spacing: 0.05em; }
+      .d-row { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-dim { fill: #64748b; font-family: 'SF Mono', monospace; font-size: 11px; }
+      .d-cmd { fill: #e6e6e6; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-ok { fill: #22c55e; }
+      .d-warn { fill: #fbbf24; }
+      .d-acc { fill: #6366f1; }
+      .d-key { fill: #c084fc; }
+      @keyframes dBlink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+      @keyframes dFill { 0%{transform:scaleX(0);transform-origin:left} 100%{transform:scaleX(1);transform-origin:left} }
+      .d-cursor { animation: dBlink 1s steps(1) infinite; }
+      .d-bar { animation: dFill 4.5s ease-out infinite; transform-origin: left; }
+    </style>
+  </defs>
+  <rect class="d-bg" width="800" height="450"/>
+  <rect class="d-panel" x="16" y="16" width="470" height="252" rx="4"/>
+  <text x="32" y="40" class="d-title">INTAKE  ·  4 material sources</text>
+  <line x1="32" y1="50" x2="470" y2="50" stroke="#1f1f23"/>
+  <text x="32" y="74" class="d-cmd">$ ocr scans/      →  12 pages</text>
+  <text x="32" y="92" class="d-cmd">$ parse docs/    →   8 files</text>
+  <text x="32" y="110" class="d-cmd">$ read chat.log  → 1240 lines</text>
+  <text x="32" y="128" class="d-cmd">$ read notes.md  →  5200 chars</text>
+  <text x="32" y="146" class="d-row"></text>
+  <text x="32" y="164" class="d-warn">material health check · 6 unverifiable claims flagged</text>
+  <text x="32" y="182" class="d-ok">anchors  459 / 459 verified against source text</text>
+  <rect class="d-panel" x="502" y="16" width="282" height="252" rx="4"/>
+  <text x="518" y="40" class="d-title">QUESTION QUEUE</text>
+  <line x1="518" y1="50" x2="768" y2="50" stroke="#1f1f23"/>
+  <text x="518" y="74" class="d-row">Q-014  who owns the threshold?</text>
+  <text x="518" y="92" class="d-row">Q-015  what is the baseline?</text>
+  <text x="518" y="110" class="d-row">Q-016  is this in scope?</text>
+  <text x="518" y="128" class="d-row"></text>
+  <text x="518" y="146" class="d-acc">12 questions · 10 blocking</text>
+  <text x="518" y="164" class="d-dim">each carries a recommended</text>
+  <text x="518" y="182" class="d-dim">answer + a source anchor</text>
+  <rect class="d-panel" x="16" y="284" width="768" height="150" rx="4"/>
+  <text x="32" y="308" class="d-title">OUT</text>
+  <line x1="32" y1="318" x2="768" y2="318" stroke="#1f1f23"/>
+  <text x="32" y="342" class="d-cmd">spec-draft.md   ·   capabilities + acceptance criteria</text>
+  <text x="32" y="360" class="d-cmd">derivation-report.md   ·   12 open questions, ranked</text>
+  <text x="32" y="378" class="d-cmd">answer-sheet.md   ·   → the business side only answers</text>
+  <text x="32" y="396" class="d-cmd">machine-check.md   ·   R1-R14 health report, not a gate</text>
+  <text x="32" y="414" class="d-cmd">ledger.json   ·   owner · round · answer · history<tspan class="d-cursor">▊</tspan></text>
+  <rect x="32" y="420" width="720" height="6" rx="3" fill="#1f1f23"/>
+  <rect x="32" y="420" width="720" height="6" rx="3" fill="#22c55e" class="d-bar"/>
+</svg>

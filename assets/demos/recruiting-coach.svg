@@ -1,0 +1,51 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+  <defs>
+    <style>
+      .d-bg { fill: #0a0a0a; }
+      .d-panel { fill: #111113; stroke: #1f1f23; }
+      .d-title { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 11px; letter-spacing: 0.05em; }
+      .d-row { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-dim { fill: #64748b; font-family: 'SF Mono', monospace; font-size: 11px; }
+      .d-cmd { fill: #e6e6e6; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-ok { fill: #22c55e; }
+      .d-warn { fill: #fbbf24; }
+      .d-acc { fill: #6366f1; }
+      .d-key { fill: #c084fc; }
+      @keyframes dBlink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+      @keyframes dFill { 0%{transform:scaleX(0);transform-origin:left} 100%{transform:scaleX(1);transform-origin:left} }
+      .d-cursor { animation: dBlink 1s steps(1) infinite; }
+      .d-bar { animation: dFill 4.5s ease-out infinite; transform-origin: left; }
+    </style>
+  </defs>
+  <rect class="d-bg" width="800" height="450"/>
+  <rect class="d-panel" x="16" y="16" width="470" height="252" rx="4"/>
+  <text x="32" y="40" class="d-title">CASE  ·  resume → interview</text>
+  <line x1="32" y1="50" x2="470" y2="50" stroke="#1f1f23"/>
+  <text x="32" y="74" class="d-cmd">$ resume.txt        →  1 candidate file</text>
+  <text x="32" y="92" class="d-cmd">$ role.yaml         →  target role definition</text>
+  <text x="32" y="110" class="d-cmd">$ rubric/resume/v2  →  methodology, versioned</text>
+  <text x="32" y="128" class="d-row"></text>
+  <text x="32" y="146" class="d-warn">gaps found          5</text>
+  <text x="32" y="164" class="d-row">call script         phone screen, rubric-driven</text>
+  <text x="32" y="182" class="d-acc">interview result    → back into the same case file</text>
+  <rect class="d-panel" x="502" y="16" width="282" height="252" rx="4"/>
+  <text x="518" y="40" class="d-title">VOICE LINK</text>
+  <line x1="518" y1="50" x2="768" y2="50" stroke="#1f1f23"/>
+  <text x="518" y="74" class="d-dim">ASR_PROVIDER=cloud</text>
+  <text x="518" y="92" class="d-cmd">→ OpenAI-compatible</text>
+  <text x="518" y="110" class="d-row"></text>
+  <text x="518" y="128" class="d-dim">ASR_PROVIDER=funasr</text>
+  <text x="518" y="146" class="d-cmd">→ local, switchable</text>
+  <text x="518" y="164" class="d-row"></text>
+  <text x="518" y="182" class="d-ok">0 candidate records leave</text>
+  <text x="518" y="200" class="d-ok">the deployment</text>
+  <rect class="d-panel" x="16" y="284" width="768" height="150" rx="4"/>
+  <text x="32" y="308" class="d-title">GOLDEN PATH  ·  19 steps</text>
+  <line x1="32" y1="318" x2="768" y2="318" stroke="#1f1f23"/>
+  <text x="32" y="342" class="d-cmd">screen → gaps → script → call → feedback → iterate</text>
+  <text x="32" y="360" class="d-row"></text>
+  <text x="32" y="378" class="d-ok">19 / 19 steps passing      17 / 17 tasks completed</text>
+  <text x="32" y="396" class="d-dim">rubrics versioned: resume v1 → v2, call v1<tspan class="d-cursor">▊</tspan></text>
+  <rect x="32" y="404" width="720" height="6" rx="3" fill="#1f1f23"/>
+  <rect x="32" y="404" width="720" height="6" rx="3" fill="#22c55e" class="d-bar"/>
+</svg>

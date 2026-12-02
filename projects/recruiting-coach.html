@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>Recruiting Coach — AI coaching workbench for recruiters — echocc00</title>
+
+<meta name="description" content="Turns the recruiting loop - resume screening, gap-finding, phone-screen coaching, interview feedback, iteration - into a closed input, output,...">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/projects/recruiting-coach/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/recruiting-coach/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/recruiting-coach/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/projects/recruiting-coach/">
+
+<meta property="og:title" content="Recruiting Coach — AI coaching workbench for recruiters — echocc00">
+
+<meta property="og:description" content="Turns the recruiting loop - resume screening, gap-finding, phone-screen coaching, interview feedback, iteration - into a closed input, output,...">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/recruiting-coach.png">
+
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="Recruiting Coach — AI coaching workbench for recruiters — echocc00">
+
+<meta name="twitter:description" content="Turns the recruiting loop - resume screening, gap-finding, phone-screen coaching, interview feedback, iteration - into a closed input, output,...">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/recruiting-coach.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/">home</a>
+
+      <a class="nav-link active" href="/projects/">projects</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/zh/projects/recruiting-coach/" class="" hreflang="zh-CN">中文</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--recruitingcoach">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /projects/recruiting-coach/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">Recruiting Coach</h1>
+
+    <p class="proj-tagline">AI coaching workbench for recruiters</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>proprietary</span>
+
+      <span class="dot"></span>
+
+      internal build
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>Recruiting Coach turns the recruiting loop into input, output, checked feedback. It screens a resume against a target role, finds the gaps in that resume, coaches the recruiter through the candidate's phone screen, pulls the interview result back in and iterates on the case. What makes it different is what it is measured against: the methodology is the recruiter's own, kept as versioned YAML rubrics that are mounted into the container rather than baked into the image, with an evaluation set sitting beside them as the effect baseline. The platform underneath is FastapiAdmin for RBAC, departments, audit logs and code generation; PostgreSQL 16 with pgvector handles retrieval, LiteLLM handles model routing and cost, and the voice link sits behind a pluggable ASR adapter - OpenAI-compatible cloud by default, local FunASR switchable.</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">Product impact</span>
+
+            <h2>Pain → Solution → Value</h2>
+
+            <p>Recruiting quality is almost entirely a function of the recruiter's method - and that method usually lives in one person's head, applied case by case. The workbench does not replace the recruiter. It makes their method explicit, versioned and measurable, so it survives the case that made it good.</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Screening is a full manual read</div>
+
+                  <div class="impact-cell-sub">Every resume gets the same long attention.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Gap finding against a role</div>
+
+                  <div class="impact-cell-sub">Screened against the target role, not a checklist.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">3</div>
+
+                <div class="impact-metric-label">Versioned methodology rubrics</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Call coaching is improvised</div>
+
+                  <div class="impact-cell-sub">The good recruiter's method is never written down.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Your method as versioned YAML</div>
+
+                  <div class="impact-cell-sub">Mounted into the container, editable without a rebuild.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">19</div>
+
+                <div class="impact-metric-label">Steps on the golden path, all passing</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Interview feedback arrives too late</div>
+
+                  <div class="impact-cell-sub">By then the case has already drifted.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Feedback flows back in</div>
+
+                  <div class="impact-cell-sub">The interview result re-enters the same case file.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">2</div>
+
+                <div class="impact-metric-label">ASR backends behind one adapter</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>What changes for the team</h3>
+
+            <p>The same loop, one column at a time - what manual work looks like, what the workbench does about it, and what the recruiter gets back.</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                Pain</div>
+
+              <h3 class="impact-card-title">
+
+                The method lives in one head and is re-invented per case</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Five manual steps repeat for every candidate: screen, gap-find, call-coach, collect feedback, iterate - none of them carry over to the next case.</li>
+
+                <li>The best recruiter's judgement cannot be reviewed, trained or handed over, because it was never written down.</li>
+
+                <li>Interview feedback arrives after the case has already been judged, so it changes nothing.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">5</div>
+
+                <div class="impact-card-metric-label">Manual steps repeated for every single candidate</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                Solution</div>
+
+              <h3 class="impact-card-title">
+
+                The methodology becomes a versioned asset, not a habit</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Methodology lives in YAML rubrics - resume, phone screen - mounted into the deployment so it can be revised without rebuilding the image.</li>
+
+                <li>The workbench runs on a platform that already has RBAC, departments, audit logs and code generation, so the team inherits governance instead of building it.</li>
+
+                <li>The voice link is pluggable: an OpenAI-compatible cloud endpoint by default, a local FunASR slot retained for teams that cannot send audio out.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">17</div>
+
+                <div class="impact-card-metric-label">Implementation tasks completed across two rounds</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                Value</div>
+
+              <h3 class="impact-card-title">
+
+                The method gets reviewed, improved and kept in-house</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Each rubric version is a diff you can read: what changed in the method and why.</li>
+
+                <li>An evaluation set sits beside the rubrics as the effect baseline, so a method change can be measured rather than argued about.</li>
+
+                <li>Candidate records stay inside the deployment - no candidate data is shipped to a third-party service as part of the workflow.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">0</div>
+
+                <div class="impact-card-metric-label">Candidate records leaving your own deployment</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/recruiting-coach.svg" alt="Recruiting Coach architecture: candidate materials in, rubric-driven screening and gap finding, call coaching with pluggable ASR, interview feedback, iteration back into the case" width="900" height="520" loading="lazy">
+
+        <figcaption>One case file, five steps, and a method that is written down</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">Role-based screening</div><div class="proj-feat-desc">Resumes are screened against a target role definition, and the output is a gap list rather than a yes/no.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">Versioned rubrics</div><div class="proj-feat-desc">Methodology kept as YAML mounted into the deployment, so revising the method is a config change.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">Call coaching</div><div class="proj-feat-desc">The recruiter is coached through the phone screen against the same rubric, with a pluggable ASR behind the recording.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">Effect baseline</div><div class="proj-feat-desc">An evaluation set lives beside the rubrics, so a method change can be measured against the previous version.</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/recruiting-coach.gif" type="image/gif">
+
+            <img src="/assets/demos/recruiting-coach.svg" alt="Recruiting Coach runtime demo" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>Recruiting Coach - one case: screen, gaps, call coaching, feedback, iteration</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">3 versioned methodology rubrics (resume v1, resume v2, call v1)</li>
+
+        <li data-reveal="rise" style="--i:1;">19 golden-path steps passing end to end</li>
+
+        <li data-reveal="rise" style="--i:2;">17 implementation tasks completed across two rounds</li>
+
+        <li data-reveal="rise" style="--i:3;">92 own business-module files on top of the platform</li>
+
+        <li data-reveal="rise" style="--i:4;">Pluggable ASR: OpenAI-compatible cloud by default, local FunASR switchable</li>
+
+        <li data-reveal="rise" style="--i:5;">Base platform: 1240 pytest at 97% coverage - the business module's own suite is still the next step</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">at a glance</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>proprietary</dd>
+
+          <dt>category</dt><dd>coach</dd>
+
+          <dt>source</dt><dd>internal build</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">stack</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>python</span><span>fastapi</span></span>
+
+          <span class="pill sep><span>vue</span><span>element-plus</span></span>
+
+          <span class="pill sep><span>postgres</span><span>pgvector</span></span>
+
+          <span class="pill sep><span>litellm</span><span>docker</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## more from me</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/projects/fde-clarify/">→ FDE Clarify</a></li>
+
+          <li><a href="/projects/asset-workbench/">→ Asset Workbench</a></li>
+
+          <li><a href="/projects/vidslice/">→ VidSlice</a></li>
+
+          <li><a href="/projects/opencut002/">→ OpenCut v3</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>Built and maintained by echocc00</span><span>Shanghai</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/">home</a>
+
+      <a href="/projects/">projects</a>
+
+
+      <a href="/now/" >now</a>
+
+
+      <a href="/uses/" >uses</a>
+
+
+      <a href="/colophon/" >colophon</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>

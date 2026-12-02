@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>FDE Clarify — 交付前需求澄清层 — echocc00</title>
+
+<meta name="description" content="把零散材料——文档、聊天记录、扫描件、口述碎片——拆成可判定、可追溯的规格草案；拆不出来的部分连同推荐答案一起交回给你判断。">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/zh/projects/fde-clarify/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/fde-clarify/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/fde-clarify/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/zh/projects/fde-clarify/">
+
+<meta property="og:title" content="FDE Clarify — 交付前需求澄清层 — echocc00">
+
+<meta property="og:description" content="把零散材料——文档、聊天记录、扫描件、口述碎片——拆成可判定、可追溯的规格草案；拆不出来的部分连同推荐答案一起交回给你判断。">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/fde-clarify.png">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="FDE Clarify — 交付前需求澄清层 — echocc00">
+
+<meta name="twitter:description" content="把零散材料——文档、聊天记录、扫描件、口述碎片——拆成可判定、可追溯的规格草案；拆不出来的部分连同推荐答案一起交回给你判断。">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/fde-clarify.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/zh/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/zh/">首页</a>
+
+      <a class="nav-link active" href="/zh/projects/">项目</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/projects/fde-clarify/" class="active" hreflang="en">EN</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--fdeclarify">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /zh/projects/fde-clarify/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">FDE Clarify</h1>
+
+    <p class="proj-tagline">交付前需求澄清层</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>MIT</span>
+
+      <span class="dot"></span>
+
+      内部构建
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>FDE Clarify 是交付前的那一层。材料进来——需求文档、聊天记录、扫描件、口述碎片——平台自己收料、自己给材料做体检、自己推导出能力矩阵与验收草案，然后把拆不出来的每一处作为待决问题交回来，每条都带推荐答案和指回原文的锚点。规格草案是决策被回答之后的副产品；主产品是「待决问题 → 确认单 → 回执 → 答案落回规格」这条主干。这一版里大模型是产品的一部分而不是可选外挂：主路径是模型推导，人工候选是降级路径，但同样完整可用。全程在本地——不联网、不上传材料。</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">产品价值</span>
+
+            <h2>痛点 → 方案 → 价值</h2>
+
+            <p>大多数交付项目卡住，不是因为没人写得出一份规格，而是因为材料是碎的、碎片里的窟窿没人发现，等到评审时一条一条暴露——那时改最贵。FDE Clarify 把这件事挪到流水线最前面，因为那时候最便宜。</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">需求以碎片形式到达</div>
+
+                  <div class="impact-cell-sub">文档、扫描件、聊天记录、口述笔记——没有统一形状。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">材料优先的收料</div>
+
+                  <div class="impact-cell-sub">OCR 收料 → 材料体检 → 语义推导。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">459/459</div>
+
+                <div class="impact-metric-label">锚点全部核验回原文</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">没人发现那些窟窿</div>
+
+                  <div class="impact-cell-sub">不可复核的话，看上去和可复核的一模一样。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">14 条机检</div>
+
+                  <div class="impact-cell-sub">规格级 R1–R14，再加一道材料级体检。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">1%</div>
+
+                <div class="impact-metric-label">带数字的陈述里写明测量口径的比例</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">规格被当成交付物</div>
+
+                  <div class="impact-cell-sub">可真正卡住进度的是评审。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">待决问题优先</div>
+
+                  <div class="impact-cell-sub">每一条拆不出来的都带推荐答案。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">10/10</div>
+
+                <div class="impact-metric-label">阻塞问题条数追平人工参考</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>团队会发生什么变化</h3>
+
+            <p>同一回路的放大视图——材料对你做了什么、平台做了什么、以及你这周因此变成了什么样。</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                痛点</div>
+
+              <h3 class="impact-card-title">
+
+                规格会原样继承材料里所有不可复核的说法</h3>
+
+              <ul class="impact-card-list">
+
+                <li>一句「把处理时长降低 80%」没有测量口径——第三方复现不了，而规格级检查根本看不出来。</li>
+
+                <li>一句「平台要够快」没有基线，于是验收只能靠感觉。</li>
+
+                <li>这些窟窿只在评审时暴露，而那正是改起来最贵的时刻。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">24</div>
+
+                <div class="impact-card-metric-label">重做收料模板所依据的真实案例数</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                方案</div>
+
+              <h3 class="impact-card-title">
+
+                平台负责推导，人只负责判断</h3>
+
+              <ul class="impact-card-list">
+
+                <li>收料先行，先体检原始材料——问题在还来得及重读原文的时候就被问出来。</li>
+
+                <li>语义推导收进包内，不再交给调用方 Agent：同一个平台换个 Agent，拆出来的规格质量不再飘。</li>
+
+                <li>R1–R14 机检从准入门槛降级为体检报告——平台报告自己验不了什么，而不是拒绝出结果。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">14</div>
+
+                <div class="impact-card-metric-label">规格级 R1–R14 机检条数</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                价值</div>
+
+              <h3 class="impact-card-title">
+
+                拿到可判定的规格和一份答卷，而不是一份待辩的文档</h3>
+
+              <ul class="impact-card-list">
+
+                <li>待决问题队列里每条都带推荐答案和原文锚点，回答它是判断题，不是重读题。</li>
+
+                <li>答案通过台账落回规格，带责任人、轮次与变更历史——决策链比文档活得更久。</li>
+
+                <li>诚实的边界写在明面上：这些数字证明的是「每条结论都指得回原文」，还没证明「该问的问题问对了」。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">9m21s</div>
+
+                <div class="impact-card-metric-label">一次完整推导的实测耗时</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/fde-clarify.svg" alt="FDE Clarify 架构：材料进入，收料与材料体检，语义推导，待决问题队列，确认单，规格与台账" width="900" height="520" loading="lazy">
+
+        <figcaption>材料进，决策出——规格只是答案的副产品</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">材料收料</div><div class="proj-feat-desc">文档、聊天记录、扫描件、口述碎片先归一化成同一份材料集，再谈推导。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">材料级体检</div><div class="proj-feat-desc">先体检原始材料，不可复核的说法在源头就被标出来，而不是等成品规格。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">待决问题 + 确认单</div><div class="proj-feat-desc">每条待决问题带推荐答案与锚点，确认单以答卷形式发给业务方。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">问题台账</div><div class="proj-feat-desc">每条问题保留责任人、轮次、答案与变更历史，决策链留在规格之外。</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/fde-clarify.gif" type="image/gif">
+
+            <img src="/assets/demos/fde-clarify.svg" alt="FDE Clarify 运行演示" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>FDE Clarify —— 一次运行：收料、推导、待决问题、确认单</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">459/459 锚点核验回原文</li>
+
+        <li data-reveal="rise" style="--i:1;">14 条规格级机检（R1–R14）</li>
+
+        <li data-reveal="rise" style="--i:2;">5 份评测材料，全部跑完</li>
+
+        <li data-reveal="rise" style="--i:3;">一次完整推导 9 分 21 秒</li>
+
+        <li data-reveal="rise" style="--i:4;">14 个版本的协议，每次转弯都有记录</li>
+
+        <li data-reveal="rise" style="--i:5;">全程本地——不联网、不上传</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">速览</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>MIT</dd>
+
+          <dt>category</dt><dd>workflow</dd>
+
+          <dt>source</dt><dd>内部构建</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">技术栈</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>python</span><span>cli</span></span>
+
+          <span class="pill sep><span>llm</span><span>本地优先</span></span>
+
+          <span class="pill><span>ocr</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## 其它项目</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/zh/projects/recruiting-coach/">→ Recruiting Coach</a></li>
+
+          <li><a href="/zh/projects/asset-workbench/">→ Asset Workbench</a></li>
+
+          <li><a href="/zh/projects/secsight/">→ SecSight</a></li>
+
+          <li><a href="/zh/projects/secopent/">→ SecOpent</a></li>
+
+          <li><a href="/zh/projects/netsage/">→ NetSage</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>由 echocc00 构建和维护</span><span>上海</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/zh/">首页</a>
+
+      <a href="/zh/projects/">项目</a>
+
+
+      <a href="/zh/now/" >现在</a>
+
+
+      <a href="/zh/uses/" >工具</a>
+
+
+      <a href="/zh/colophon/" >版权页</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>
