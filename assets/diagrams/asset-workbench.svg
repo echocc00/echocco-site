@@ -1,0 +1,49 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asset Workbench architecture" style="width:100%;height:auto;max-width:900px;display:block">
+  <defs>
+    <linearGradient id="asset-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="asset-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="520" fill="url(#asset-bg)" rx="12"/>
+  <text x="32" y="40" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="0.08em">ASSET WORKBENCH  /  DISSECT · HAND OVER · VERIFY · CONSOLIDATE</text>
+  <text x="32" y="80" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">AGENT SKILLS</text>
+  <rect x="32" y="190" width="814" height="86" rx="10" fill="#0f172a" stroke="#6366f1" stroke-width="2"/>
+  <text x="48" y="214" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">MCP SERVER  ·  11 TOOLS</text>
+  <rect x="32" y="296" width="814" height="120" rx="10" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+  <text x="48" y="320" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">STORE  ·  DRIZZLE + SQLITE  ·  VECTOR RETRIEVAL</text>
+  <rect x="32" y="436" width="814" height="62" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="48" y="460" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">PROMOTION LADDER  ·  L1 → L4</text>
+  <rect x="32" y="92" width="150" height="50" rx="8" fill="url(#asset-card)" stroke="#334155" stroke-width="1"/>
+  <text x="107.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">vc-review</text>
+  <text x="107.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">retrospective</text>
+  <rect x="198" y="92" width="150" height="50" rx="8" fill="url(#asset-card)" stroke="#334155" stroke-width="1"/>
+  <text x="273.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">vc-dissect</text>
+  <text x="273.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">six dimensions</text>
+  <rect x="364" y="92" width="150" height="50" rx="8" fill="url(#asset-card)" stroke="#334155" stroke-width="1"/>
+  <text x="439.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">vc-research</text>
+  <text x="439.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">SAB grading</text>
+  <rect x="530" y="92" width="150" height="50" rx="8" fill="url(#asset-card)" stroke="#334155" stroke-width="1"/>
+  <text x="605.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">vc-task</text>
+  <text x="605.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">five columns</text>
+  <rect x="696" y="92" width="150" height="50" rx="8" fill="url(#asset-card)" stroke="#334155" stroke-width="1"/>
+  <text x="771.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">vc-ship</text>
+  <text x="771.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">hand over</text>
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <path d="M107 142 L107 178"/>
+    <path d="M273 142 L273 178"/>
+    <path d="M439 142 L439 178"/>
+    <path d="M605 142 L605 178"/>
+    <path d="M771 142 L771 178"/>
+    <path d="M107 178 L771 178"/>
+  </g>
+  <text x="60" y="228" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="13">record a lesson, a dissection, an evidence list or a rework</text>
+  <text x="60" y="254" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">one store, many agents - no separate notes per session</text>
+  <text x="60" y="334" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="13">methods  ·  decisions  ·  evidence  ·  lessons</text>
+  <text x="60" y="360" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">vector retrieval so an agent starts from what is already known</text>
+  <text x="60" y="388" fill="#22c55e" font-family="ui-monospace,monospace" font-size="11">57 test cases over the store, the ladder and the workflows</text>
+  <text x="60" y="466" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="12">L1 draft → L2 candidate → L3 cited → L4 proven</text>
+  <text x="60" y="488" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">promotion needs a real citation and a human counter-example</text>
+</svg>

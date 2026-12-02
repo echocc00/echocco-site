@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>招聘辅导工作台 — 给招聘顾问用的 AI 辅导工作台 — echocc00</title>
+
+<meta name="description" content="把「简历筛选 → 找简历漏洞 → 电话沟通辅导 → 拿面试反馈 → 多轮迭代」做成输入 → 输出 → 校验回馈的闭环，每一步都贴着招聘顾问自己的方法论跑。">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/zh/projects/recruiting-coach/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/recruiting-coach/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/recruiting-coach/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/zh/projects/recruiting-coach/">
+
+<meta property="og:title" content="招聘辅导工作台 — 给招聘顾问用的 AI 辅导工作台 — echocc00">
+
+<meta property="og:description" content="把「简历筛选 → 找简历漏洞 → 电话沟通辅导 → 拿面试反馈 → 多轮迭代」做成输入 → 输出 → 校验回馈的闭环，每一步都贴着招聘顾问自己的方法论跑。">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/recruiting-coach.png">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="招聘辅导工作台 — 给招聘顾问用的 AI 辅导工作台 — echocc00">
+
+<meta name="twitter:description" content="把「简历筛选 → 找简历漏洞 → 电话沟通辅导 → 拿面试反馈 → 多轮迭代」做成输入 → 输出 → 校验回馈的闭环，每一步都贴着招聘顾问自己的方法论跑。">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/recruiting-coach.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/zh/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/zh/">首页</a>
+
+      <a class="nav-link active" href="/zh/projects/">项目</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/projects/recruiting-coach/" class="active" hreflang="en">EN</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--recruitingcoach">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /zh/projects/recruiting-coach/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">招聘辅导工作台</h1>
+
+    <p class="proj-tagline">给招聘顾问用的 AI 辅导工作台</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>内部所有</span>
+
+      <span class="dot"></span>
+
+      内部构建
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>招聘辅导工作台把招聘这件事做成「输入 → 输出 → 校验回馈」的闭环：拿目标岗位筛简历、找出这份简历的漏洞、辅导顾问完成候选人的电话沟通、把面试结果收回来、再对同一个案卷迭代。真正让它不一样的，是它对齐的基准——方法论是顾问自己的，以带版本的 YAML rubric 存在，通过挂载进容器而不是烤进镜像，旁边放着评测集当效果基线。底座用 FastapiAdmin 提供 RBAC、部门、操作日志与代码生成；PostgreSQL 16 加 pgvector 负责检索，LiteLLM 负责模型路由与成本；语音链路放在可插拔的 ASR 适配器后面——默认走 OpenAI 兼容的云端转写，本地 FunASR 保留可切位。</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">产品价值</span>
+
+            <h2>痛点 → 方案 → 价值</h2>
+
+            <p>招聘质量几乎完全取决于顾问的方法论——而方法论通常长在一个人脑子里，靠一单一单地重复。工作台不替顾问做判断，它让方法论显式化、版本化、可度量，于是那个把它做得好的案卷不再只是一个人的手感。</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">筛简历是逐份人工通读</div>
+
+                  <div class="impact-cell-sub">每一份简历都拿到同样的长注意力。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">按岗位找漏洞</div>
+
+                  <div class="impact-cell-sub">对着目标岗位筛，而不是对着清单筛。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">3</div>
+
+                <div class="impact-metric-label">份带版本的方法论 rubric</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">沟通辅导全靠临场发挥</div>
+
+                  <div class="impact-cell-sub">好顾问的方法从来没有被写下来。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">你的方法版本化成 YAML</div>
+
+                  <div class="impact-cell-sub">挂载进容器，改方法不用重新构建。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">19</div>
+
+                <div class="impact-metric-label">金路径步数，全部通过</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">面试反馈来得太晚</div>
+
+                  <div class="impact-cell-sub">那时案卷早已定型。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">反馈流回同一个案卷</div>
+
+                  <div class="impact-cell-sub">面试结果重新进入同一份档案。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">2</div>
+
+                <div class="impact-metric-label">个 ASR 后端共用一个适配器</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>团队会发生什么变化</h3>
+
+            <p>同一回路的放大视图——人工活长什么样、工作台做了什么、以及顾问最终拿回什么。</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                痛点</div>
+
+              <h3 class="impact-card-title">
+
+                方法长在一个人脑子里，每单重新发明一次</h3>
+
+              <ul class="impact-card-list">
+
+                <li>每个候选人都要重来五步：筛、找漏洞、沟通辅导、收反馈、迭代——没有一步能带到下一单。</li>
+
+                <li>最会做的人的经验无法被复核、无法被培训、也无法交接，因为它从来没被写下来。</li>
+
+                <li>面试反馈到达时，这个案卷早已被判完了，于是什么也没改变。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">5</div>
+
+                <div class="impact-card-metric-label">每个候选人都要重复的人工步骤</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                方案</div>
+
+              <h3 class="impact-card-title">
+
+                方法论从习惯变成带版本的资产</h3>
+
+              <ul class="impact-card-list">
+
+                <li>方法论以 YAML rubric 存在（简历、电话沟通），挂载进部署，改方法是一次配置变更而不是重新构建镜像。</li>
+
+                <li>底座自带 RBAC、部门、操作日志与代码生成，团队直接继承治理能力，而不是从零造。</li>
+
+                <li>语音链路可插拔：默认走 OpenAI 兼容的云端端点，同时保留本地 FunASR 的位置，给不能外传音频的团队留后路。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">17</div>
+
+                <div class="impact-card-metric-label">两轮合计完成的实施任务数</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                价值</div>
+
+              <h3 class="impact-card-title">
+
+                方法可以被复核、被改进、并且留在自己手里</h3>
+
+              <ul class="impact-card-list">
+
+                <li>每一版 rubric 是一份能读懂的 diff：方法改了什么、为什么改。</li>
+
+                <li>评测集与 rubric 并排放着，作为效果基线——改方法可以被测量，而不是被争论。</li>
+
+                <li>候选人记录留在自己的部署里：工作流不会把候选人数据作为一部分送到第三方服务。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">0</div>
+
+                <div class="impact-card-metric-label">条离开你自己部署的候选人记录</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/recruiting-coach.svg" alt="招聘辅导工作台架构：候选人材料进入，rubric 驱动的筛选与漏洞定位，带可插拔 ASR 的沟通辅导，面试反馈，迭代回到案卷" width="900" height="520" loading="lazy">
+
+        <figcaption>一份案卷、五个步骤，以及一份被写下来的方法</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">按岗位筛选</div><div class="proj-feat-desc">简历对着目标岗位定义筛，输出的是一份「缺什么」的清单，而不是一个是/否。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">版本化 rubric</div><div class="proj-feat-desc">方法论以 YAML 挂载进部署，改方法是一次配置变更而不是重新构建。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">沟通辅导</div><div class="proj-feat-desc">对着同一份 rubric 辅导顾问完成电话沟通，录音链路背后是可插拔的 ASR。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">效果基线</div><div class="proj-feat-desc">评测集与 rubric 并排，改方法可以对着上一版量，而不是凭感觉。</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/recruiting-coach.gif" type="image/gif">
+
+            <img src="/assets/demos/recruiting-coach.svg" alt="招聘辅导工作台运行演示" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>招聘辅导工作台 —— 一个案卷：筛、找漏洞、沟通辅导、反馈、迭代</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">3 份带版本的方法论 rubric（简历 v1、简历 v2、电话沟通 v1）</li>
+
+        <li data-reveal="rise" style="--i:1;">金路径 19 步全通过</li>
+
+        <li data-reveal="rise" style="--i:2;">两轮合计 17 个实施任务</li>
+
+        <li data-reveal="rise" style="--i:3;">底座之上 92 个自有业务模块文件</li>
+
+        <li data-reveal="rise" style="--i:4;">ASR 可插拔：默认云端 OpenAI 兼容，本地 FunASR 可切</li>
+
+        <li data-reveal="rise" style="--i:5;">底座自带 1240 pytest / 97% 覆盖——业务模块自己的测试套件是下一步</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">速览</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>内部所有</dd>
+
+          <dt>category</dt><dd>coach</dd>
+
+          <dt>source</dt><dd>内部构建</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">技术栈</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>python</span><span>fastapi</span></span>
+
+          <span class="pill sep><span>vue</span><span>element-plus</span></span>
+
+          <span class="pill sep><span>postgres</span><span>pgvector</span></span>
+
+          <span class="pill sep><span>litellm</span><span>docker</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## 其它项目</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/zh/projects/fde-clarify/">→ FDE Clarify</a></li>
+
+          <li><a href="/zh/projects/asset-workbench/">→ Asset Workbench</a></li>
+
+          <li><a href="/zh/projects/vidslice/">→ VidSlice</a></li>
+
+          <li><a href="/zh/projects/opencut002/">→ OpenCut v3</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>由 echocc00 构建和维护</span><span>上海</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/zh/">首页</a>
+
+      <a href="/zh/projects/">项目</a>
+
+
+      <a href="/zh/now/" >现在</a>
+
+
+      <a href="/zh/uses/" >工具</a>
+
+
+      <a href="/zh/colophon/" >版权页</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>

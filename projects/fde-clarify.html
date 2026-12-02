@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>FDE Clarify — Pre-delivery requirement clarification — echocc00</title>
+
+<meta name="description" content="Turns scattered requirement material - docs, chat logs, scans, spoken notes - into a decidable, traceable spec draft, and hands back everything it...">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/projects/fde-clarify/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/fde-clarify/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/fde-clarify/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/projects/fde-clarify/">
+
+<meta property="og:title" content="FDE Clarify — Pre-delivery requirement clarification — echocc00">
+
+<meta property="og:description" content="Turns scattered requirement material - docs, chat logs, scans, spoken notes - into a decidable, traceable spec draft, and hands back everything it...">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/fde-clarify.png">
+
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="FDE Clarify — Pre-delivery requirement clarification — echocc00">
+
+<meta name="twitter:description" content="Turns scattered requirement material - docs, chat logs, scans, spoken notes - into a decidable, traceable spec draft, and hands back everything it...">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/fde-clarify.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/">home</a>
+
+      <a class="nav-link active" href="/projects/">projects</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/zh/projects/fde-clarify/" class="" hreflang="zh-CN">中文</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--fdeclarify">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /projects/fde-clarify/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">FDE Clarify</h1>
+
+    <p class="proj-tagline">Pre-delivery requirement clarification</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>MIT</span>
+
+      <span class="dot"></span>
+
+      internal build
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>FDE Clarify is the layer that runs before delivery. Material goes in - documents, chat logs, scans, spoken fragments - and the platform ingests it, health-checks the material itself, derives a capability matrix and an acceptance draft, then returns every point it could not decide as an open-question queue, each with a recommended answer and an anchor back to the source text. The spec is a by-product of the decisions; the real product is the question queue, the answer sheet and the ledger that writes answers back into the spec. The model is part of the product rather than an optional add-on: the LLM path is the main path and hand-written candidates are the fallback. Nothing leaves the machine - no network calls, no uploads.</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">Product impact</span>
+
+            <h2>Pain → Solution → Value</h2>
+
+            <p>Most delivery projects do not stall because nobody can write a spec. They stall because the material arrived as fragments, the gaps inside those fragments were never noticed, and the review discovered them one by one. FDE Clarify moves that discovery to the front of the pipeline, where it is cheap.</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Requirements arrive as fragments</div>
+
+                  <div class="impact-cell-sub">Docs, scans, chat logs, spoken notes - no shared shape.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Material-first intake</div>
+
+                  <div class="impact-cell-sub">OCR ingest, material health check, then derivation.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">459/459</div>
+
+                <div class="impact-metric-label">Anchors verified back to source text</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Nobody notices the gaps</div>
+
+                  <div class="impact-cell-sub">Unverifiable claims look perfectly verifiable.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">14 machine checks</div>
+
+                  <div class="impact-cell-sub">R1-R14 on the spec, plus a material-level check.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">1%</div>
+
+                <div class="impact-metric-label">Numbered claims that state their own measurement</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">The spec is treated as the deliverable</div>
+
+                  <div class="impact-cell-sub">Yet the review is what actually stalls.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Question queue first</div>
+
+                  <div class="impact-cell-sub">Every undecided point ships with a recommended answer.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">10/10</div>
+
+                <div class="impact-metric-label">Blocking questions matching the human reference</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>What changes for the team</h3>
+
+            <p>The same loop, one column at a time - what the material does to you, what the platform does about it, and what your week looks like afterwards.</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                Pain</div>
+
+              <h3 class="impact-card-title">
+
+                A spec that inherits every unverifiable claim in the material</h3>
+
+              <ul class="impact-card-list">
+
+                <li>A requirement quoted as 'reduce handle time 80%' carries no measurement definition - a third party cannot reproduce it, and no spec-level check can see that.</li>
+
+                <li>A statement like 'the platform stays fast' has no baseline, so acceptance can only ever be a matter of opinion.</li>
+
+                <li>The gap only surfaces at review time, when it is most expensive to fix.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">24</div>
+
+                <div class="impact-card-metric-label">Real cases the intake template was rebuilt against</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                Solution</div>
+
+              <h3 class="impact-card-title">
+
+                The platform derives, the human only judges</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Intake runs first and health-checks the raw material itself, so the questions get asked while the source is still cheap to re-read.</li>
+
+                <li>Derivation happens inside the package, not in the calling agent - the same platform with a different agent no longer produces a different-quality spec.</li>
+
+                <li>Machine checks R1-R14 are a health report, not an admission gate: the platform reports what it cannot verify instead of refusing to output.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">14</div>
+
+                <div class="impact-card-metric-label">R1-R14 machine checks on the generated spec</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                Value</div>
+
+              <h3 class="impact-card-title">
+
+                A decidable spec and an answer sheet, not a document to argue about</h3>
+
+              <ul class="impact-card-list">
+
+                <li>You get a question queue where each item carries a recommended answer and an anchor, so answering is judgement work rather than re-reading.</li>
+
+                <li>Answers land back in the spec through the ledger, with owner, round and change history - the decision trail survives the project.</li>
+
+                <li>The honest limit stays on the page: the numbers prove every conclusion points back at its source, not that the right questions were asked.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">9m21s</div>
+
+                <div class="impact-card-metric-label">One full derivation, measured end to end</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/fde-clarify.svg" alt="FDE Clarify architecture: material in, intake and material health check, semantic derivation, question queue, answer sheet, spec and ledger" width="900" height="520" loading="lazy">
+
+        <figcaption>Material in, decisions out - the spec is what the answers leave behind</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">Material intake</div><div class="proj-feat-desc">Documents, chat logs, scans and spoken fragments normalised into one material set before anything is derived.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">Material health check</div><div class="proj-feat-desc">The raw material is checked first, so unverifiable claims get flagged at the source rather than in the finished spec.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">Question queue + answer sheet</div><div class="proj-feat-desc">Each undecided point ships with a recommended answer and an anchor; the answer sheet goes back to the business side as a form.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">Ledger</div><div class="proj-feat-desc">Every question keeps its owner, round, answer and change history, so the decision trail outlives the document.</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/fde-clarify.gif" type="image/gif">
+
+            <img src="/assets/demos/fde-clarify.svg" alt="FDE Clarify runtime demo" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>FDE Clarify - one run: intake, derivation, question queue, answer sheet</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">459/459 anchors verified against the source material</li>
+
+        <li data-reveal="rise" style="--i:1;">14 machine checks (R1-R14) on the generated spec</li>
+
+        <li data-reveal="rise" style="--i:2;">5 evaluation materials, all run end to end</li>
+
+        <li data-reveal="rise" style="--i:3;">9m21s for one full derivation</li>
+
+        <li data-reveal="rise" style="--i:4;">14 versions of the protocol, each one a documented reversal</li>
+
+        <li data-reveal="rise" style="--i:5;">Local only - no network calls, no uploads</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">at a glance</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>MIT</dd>
+
+          <dt>category</dt><dd>workflow</dd>
+
+          <dt>source</dt><dd>internal build</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">stack</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>python</span><span>cli</span></span>
+
+          <span class="pill sep><span>llm</span><span>local-first</span></span>
+
+          <span class="pill><span>ocr</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## more from me</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/projects/recruiting-coach/">→ Recruiting Coach</a></li>
+
+          <li><a href="/projects/asset-workbench/">→ Asset Workbench</a></li>
+
+          <li><a href="/projects/secsight/">→ SecSight</a></li>
+
+          <li><a href="/projects/secopent/">→ SecOpent</a></li>
+
+          <li><a href="/projects/netsage/">→ NetSage</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>Built and maintained by echocc00</span><span>Shanghai</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/">home</a>
+
+      <a href="/projects/">projects</a>
+
+
+      <a href="/now/" >now</a>
+
+
+      <a href="/uses/" >uses</a>
+
+
+      <a href="/colophon/" >colophon</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>

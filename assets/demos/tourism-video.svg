@@ -1,0 +1,54 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+  <defs>
+    <style>
+      .d-bg { fill: #0a0a0a; }
+      .d-panel { fill: #111113; stroke: #1f1f23; }
+      .d-title { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 11px; letter-spacing: 0.05em; }
+      .d-row { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-dim { fill: #64748b; font-family: 'SF Mono', monospace; font-size: 11px; }
+      .d-cmd { fill: #e6e6e6; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-ok { fill: #22c55e; }
+      .d-warn { fill: #fbbf24; }
+      .d-acc { fill: #6366f1; }
+      .d-key { fill: #c084fc; }
+      @keyframes dBlink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+      @keyframes dFill { 0%{transform:scaleX(0);transform-origin:left} 100%{transform:scaleX(1);transform-origin:left} }
+      .d-cursor { animation: dBlink 1s steps(1) infinite; }
+      .d-bar { animation: dFill 4.5s ease-out infinite; transform-origin: left; }
+    </style>
+  </defs>
+  <rect class="d-bg" width="800" height="450"/>
+  <rect class="d-panel" x="16" y="16" width="440" height="252" rx="4"/>
+  <text x="32" y="40" class="d-title">MATERIAL  ·  128 photos</text>
+  <line x1="32" y1="50" x2="440" y2="50" stroke="#1f1f23"/>
+  <text x="32" y="74" class="d-cmd">$ scan ./material/</text>
+  <text x="32" y="92" class="d-dim">quality scored · blur / exposure / framing</text>
+  <text x="32" y="110" class="d-row"></text>
+  <text x="32" y="128" class="d-row">proposed directions</text>
+  <text x="32" y="146" class="d-acc">  A  autumn morning in the valley</text>
+  <text x="32" y="164" class="d-acc">  B  the suite, window side</text>
+  <text x="32" y="182" class="d-acc">  C  off-season value</text>
+  <text x="32" y="200" class="d-row"></text>
+  <text x="32" y="218" class="d-ok">→ choose A</text>
+  <rect class="d-panel" x="472" y="16" width="312" height="252" rx="4"/>
+  <text x="488" y="40" class="d-title">PIPELINE  ·  6 stages</text>
+  <line x1="488" y1="50" x2="768" y2="50" stroke="#1f1f23"/>
+  <text x="488" y="74" class="d-ok">topic       ✓  0.4s</text>
+  <text x="488" y="92" class="d-ok">storyboard  ✓  1.2s</text>
+  <text x="488" y="110" class="d-ok">copywriting ✓  3.8s</text>
+  <text x="488" y="128" class="d-warn">voice       ▸  12.0s</text>
+  <text x="488" y="146" class="d-dim">material    ·  queued</text>
+  <text x="488" y="164" class="d-dim">editing     ·  queued</text>
+  <text x="488" y="182" class="d-row"></text>
+  <text x="488" y="200" class="d-dim">progress over websocket</text>
+  <rect class="d-panel" x="16" y="284" width="768" height="150" rx="4"/>
+  <text x="32" y="308" class="d-title">OUT  ·  vertical 1080x1920</text>
+  <line x1="32" y1="318" x2="768" y2="318" stroke="#1f1f23"/>
+  <text x="32" y="342" class="d-cmd">script.md     5 segments · 62s</text>
+  <text x="32" y="360" class="d-cmd">voice.wav     TTS · zh-CN</text>
+  <text x="32" y="378" class="d-cmd">subtitles.srt  subtitle standard applied</text>
+  <text x="32" y="396" class="d-ok">final.mp4     1080x1920 · burned subtitles</text>
+  <text x="32" y="414" class="d-dim">material + output stay on your own deployment<tspan class="d-cursor">▊</tspan></text>
+  <rect x="32" y="420" width="720" height="6" rx="3" fill="#1f1f23"/>
+  <rect x="32" y="420" width="720" height="6" rx="3" fill="#22c55e" class="d-bar"/>
+</svg>

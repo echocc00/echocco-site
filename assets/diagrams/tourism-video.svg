@@ -1,0 +1,47 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tourism Video Pipeline architecture" style="width:100%;height:auto;max-width:900px;display:block">
+  <defs>
+    <linearGradient id="tourism-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#1c1917"/>
+    </linearGradient>
+    <linearGradient id="tourism-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="520" fill="url(#tourism-bg)" rx="12"/>
+  <text x="32" y="40" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="0.08em">TOURISM VIDEO PIPELINE  /  MATERIAL TO POSTED VIDEO</text>
+  <text x="32" y="80" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">INPUT</text>
+  <rect x="32" y="190" width="814" height="176" rx="10" fill="#0f172a" stroke="#ea580c" stroke-width="2"/>
+  <text x="48" y="214" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">PIPELINE  ·  6 BUSINESS STAGES</text>
+  <rect x="32" y="386" width="814" height="66" rx="10" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+  <text x="48" y="410" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">PROGRESS  ·  stage by stage over websocket</text>
+  <rect x="32" y="92" width="260" height="50" rx="8" fill="url(#tourism-card)" stroke="#334155" stroke-width="1"/>
+  <text x="162.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Material photos</text>
+  <text x="162.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">the business already owns these</text>
+  <rect x="320" y="92" width="260" height="50" rx="8" fill="url(#tourism-card)" stroke="#334155" stroke-width="1"/>
+  <text x="450.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Target platform</text>
+  <text x="450.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">vertical short video</text>
+  <rect x="608" y="92" width="240" height="50" rx="8" fill="url(#tourism-card)" stroke="#334155" stroke-width="1"/>
+  <text x="728.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">TTS voice</text>
+  <text x="728.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">generated in-house</text>
+  <rect x="32" y="480" width="190" height="34" rx="6" fill="url(#tourism-card)" stroke="#334155" stroke-width="1"/>
+  <text x="127.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Script</text>
+  <rect x="240" y="480" width="190" height="34" rx="6" fill="url(#tourism-card)" stroke="#334155" stroke-width="1"/>
+  <text x="335.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Voice-over</text>
+  <rect x="448" y="480" width="190" height="34" rx="6" fill="url(#tourism-card)" stroke="#334155" stroke-width="1"/>
+  <text x="543.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Subtitles</text>
+  <rect x="656" y="480" width="190" height="34" rx="6" fill="url(#tourism-card)" stroke="#334155" stroke-width="1"/>
+  <text x="751.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Final cut</text>
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <path d="M162 142 L162 178"/>
+    <path d="M450 142 L450 178"/>
+    <path d="M728 142 L728 178"/>
+    <path d="M162 178 L728 178"/>
+  </g>
+  <text x="60" y="232" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="13">topic → storyboard → copywriting → voice → material → editing</text>
+  <text x="60" y="258" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">material analysis proposes two or three directions; a human picks the angle</text>
+  <text x="60" y="288" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">copy and voice are generated as stages, with segment and duration planning</text>
+  <text x="60" y="318" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">images sequenced against the script, subtitles rendered to a written standard</text>
+  <text x="60" y="350" fill="#22c55e" font-family="ui-monospace,monospace" font-size="11">1-2 hours from raw material to a finished vertical cut</text>
+  <text x="60" y="436" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="12">80+ backend modules  ·  FastAPI  ·  zero-build vanilla JS front end</text>
+  <text x="32" y="470" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">OUTPUT</text>
+</svg>

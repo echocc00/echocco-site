@@ -1,0 +1,51 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recruiting Coach architecture" style="width:100%;height:auto;max-width:900px;display:block">
+  <defs>
+    <linearGradient id="coach-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#1c1917"/>
+    </linearGradient>
+    <linearGradient id="coach-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="520" fill="url(#coach-bg)" rx="12"/>
+  <text x="32" y="40" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="12" letter-spacing="0.08em">RECRUITING COACH  /  ONE CASE FILE, FIVE STEPS</text>
+  <text x="32" y="80" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">CASE INPUTS</text>
+  <rect x="32" y="190" width="814" height="150" rx="10" fill="#0f172a" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="48" y="214" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">WORKBENCH  ·  FastapiAdmin · PostgreSQL 16 + pgvector · LiteLLM</text>
+  <rect x="32" y="360" width="814" height="76" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="48" y="384" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="11">VOICE LINK  ·  pluggable ASR adapter</text>
+  <rect x="32" y="92" width="190" height="50" rx="8" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="127.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Resume</text>
+  <text x="127.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">the candidate file</text>
+  <rect x="240" y="92" width="190" height="50" rx="8" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="335.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Role definition</text>
+  <text x="335.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">target role</text>
+  <rect x="448" y="92" width="190" height="50" rx="8" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="543.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Rubrics</text>
+  <text x="543.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">resume v1/v2 · call v1</text>
+  <rect x="656" y="92" width="190" height="50" rx="8" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="751.0" y="122.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Eval set</text>
+  <text x="751.0" y="138.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">effect baseline</text>
+  <rect x="32" y="480" width="190" height="34" rx="6" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="127.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Gap list</text>
+  <rect x="240" y="480" width="190" height="34" rx="6" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="335.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Call coaching</text>
+  <rect x="448" y="480" width="190" height="34" rx="6" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="543.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Interview feedback</text>
+  <rect x="656" y="480" width="190" height="34" rx="6" fill="url(#coach-card)" stroke="#334155" stroke-width="1"/>
+  <text x="751.0" y="502.0" text-anchor="middle" font-family="system-ui" font-size="13" fill="#e2e8f0">Next iteration</text>
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <path d="M127 142 L127 178"/>
+    <path d="M335 142 L335 178"/>
+    <path d="M543 142 L543 178"/>
+    <path d="M751 142 L751 178"/>
+    <path d="M127 178 L751 178"/>
+  </g>
+  <text x="60" y="230" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="13">screen → gap-find → call-coach → feedback → iterate</text>
+  <text x="60" y="256" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">the recruiter's own methodology, versioned as YAML and mounted into the container</text>
+  <text x="60" y="286" fill="#22c55e" font-family="ui-monospace,monospace" font-size="11">19-step golden path  ·  17 tasks completed  ·  92 own business-module files</text>
+  <text x="60" y="312" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">RBAC · departments · audit log · code generation inherited from the platform</text>
+  <text x="60" y="398" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="12">OpenAI-compatible cloud by default  ·  local FunASR retained as a switch</text>
+  <text x="60" y="422" fill="#22c55e" font-family="ui-monospace,monospace" font-size="10">candidate records stay inside your own deployment</text>
+  <text x="32" y="470" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">ONE CASE FILE</text>
+</svg>

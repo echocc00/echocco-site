@@ -1,0 +1,51 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+  <defs>
+    <style>
+      .d-bg { fill: #0a0a0a; }
+      .d-panel { fill: #111113; stroke: #1f1f23; }
+      .d-title { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 11px; letter-spacing: 0.05em; }
+      .d-row { fill: #94a3b8; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-dim { fill: #64748b; font-family: 'SF Mono', monospace; font-size: 11px; }
+      .d-cmd { fill: #e6e6e6; font-family: 'SF Mono', monospace; font-size: 12px; }
+      .d-ok { fill: #22c55e; }
+      .d-warn { fill: #fbbf24; }
+      .d-acc { fill: #6366f1; }
+      .d-key { fill: #c084fc; }
+      @keyframes dBlink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+      @keyframes dFill { 0%{transform:scaleX(0);transform-origin:left} 100%{transform:scaleX(1);transform-origin:left} }
+      .d-cursor { animation: dBlink 1s steps(1) infinite; }
+      .d-bar { animation: dFill 4.5s ease-out infinite; transform-origin: left; }
+    </style>
+  </defs>
+  <rect class="d-bg" width="800" height="450"/>
+  <rect class="d-panel" x="16" y="16" width="470" height="252" rx="4"/>
+  <text x="32" y="40" class="d-title">SKILLS  ·  procedures, not prompts</text>
+  <line x1="32" y1="50" x2="470" y2="50" stroke="#1f1f23"/>
+  <text x="32" y="74" class="d-cmd">vc-review     four-stage retrospective → five fields</text>
+  <text x="32" y="92" class="d-cmd">vc-dissect   six dimensions → transferable practice</text>
+  <text x="32" y="110" class="d-cmd">vc-research  SAB grading → three fact kinds</text>
+  <text x="32" y="128" class="d-cmd">vc-task      five-column card → three criteria</text>
+  <text x="32" y="146" class="d-cmd">vc-ship      hand the task over with its context</text>
+  <text x="32" y="164" class="d-row"></text>
+  <text x="32" y="182" class="d-acc">all five write back into the same store</text>
+  <rect class="d-panel" x="502" y="16" width="282" height="252" rx="4"/>
+  <text x="518" y="40" class="d-title">LADDER</text>
+  <line x1="518" y1="50" x2="768" y2="50" stroke="#1f1f23"/>
+  <text x="518" y="74" class="d-dim">L1 draft</text>
+  <text x="518" y="92" class="d-row">L2 candidate      fields complete</text>
+  <text x="518" y="110" class="d-acc">L3 verified       cited by a project</text>
+  <text x="518" y="128" class="d-ok">L4 proven         + human counter-example</text>
+  <text x="518" y="146" class="d-row"></text>
+  <text x="518" y="164" class="d-ok">0 assets promoted</text>
+  <text x="518" y="182" class="d-ok">without a citation</text>
+  <rect class="d-panel" x="16" y="284" width="768" height="150" rx="4"/>
+  <text x="32" y="308" class="d-title">MCP  ·  11 tools</text>
+  <line x1="32" y1="318" x2="768" y2="318" stroke="#1f1f23"/>
+  <text x="32" y="342" class="d-cmd">create_task · get_task_context · complete_task</text>
+  <text x="32" y="360" class="d-cmd">write_lesson · search_assets · mark_ref</text>
+  <text x="32" y="378" class="d-cmd">record_review · record_dissection · record_research</text>
+  <text x="32" y="396" class="d-cmd">record_evidence · record_rework</text>
+  <text x="32" y="414" class="d-dim">57 test cases over the store, the ladder and the workflows<tspan class="d-cursor">▊</tspan></text>
+  <rect x="32" y="420" width="720" height="6" rx="3" fill="#1f1f23"/>
+  <rect x="32" y="420" width="720" height="6" rx="3" fill="#22c55e" class="d-bar"/>
+</svg>

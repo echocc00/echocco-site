@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>文旅短视频流水线 — 文旅品牌的素材到成片流水线 — echocc00</title>
+
+<meta name="description" content="给文旅业务做的全自动短视频流水线：把手头已有的素材照片丢进去，拿回一条带配音和字幕的竖版短视频，全程不需要剪辑。">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/zh/projects/tourism-video/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/tourism-video/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/tourism-video/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/zh/projects/tourism-video/">
+
+<meta property="og:title" content="文旅短视频流水线 — 文旅品牌的素材到成片流水线 — echocc00">
+
+<meta property="og:description" content="给文旅业务做的全自动短视频流水线：把手头已有的素材照片丢进去，拿回一条带配音和字幕的竖版短视频，全程不需要剪辑。">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/tourism-video.png">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="文旅短视频流水线 — 文旅品牌的素材到成片流水线 — echocc00">
+
+<meta name="twitter:description" content="给文旅业务做的全自动短视频流水线：把手头已有的素材照片丢进去，拿回一条带配音和字幕的竖版短视频，全程不需要剪辑。">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/tourism-video.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/zh/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/zh/">首页</a>
+
+      <a class="nav-link active" href="/zh/projects/">项目</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/projects/tourism-video/" class="active" hreflang="en">EN</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--tourismvideo">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /zh/projects/tourism-video/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">文旅短视频流水线</h1>
+
+    <p class="proj-tagline">文旅品牌的素材到成片流水线</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>内部所有</span>
+
+      <span class="dot"></span>
+
+      内部构建
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>文旅短视频流水线把一个素材目录变成一条能发出去的短视频，全程没有人打开过剪辑软件。素材进来，流水线先分析素材质量、给出 2~3 个选题方向；方向选定后写口播文案、生成配音、匹配图片轮播、压上字幕。干活的是 6 个业务 stage——选题、分镜、文案、配音、素材、剪辑——底下是一个 FastAPI 后端，按 stage 通过 WebSocket 往前端推进度，前端是零构建的原生 JavaScript。目标客户收得很窄：民宿、景区、山庄——素材和场地都有，但既没有拍摄团队也没有剪辑团队，却需要稳定地在短视频平台更新。</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">产品价值</span>
+
+            <h2>痛点 → 方案 → 价值</h2>
+
+            <p>文旅业务手里往往握着最难的那份资产——场地、房间、风景——然后在最后一步把它丢掉，因为把照片变成视频是某个人整整一个下午的事。这条流水线只对准这个缺口，不做别的。</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">素材在，视频不在</div>
+
+                  <div class="impact-cell-sub">照片拍好了，没人剪。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">素材直接到成片</div>
+
+                  <div class="impact-cell-sub">6 个 stage，没有人工剪辑环节。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">6</div>
+
+                <div class="impact-metric-label">个从选题到剪辑的业务 stage</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">一条视频要搭掉一个下午</div>
+
+                  <div class="impact-cell-sub">纯手工剪辑撑不起周更。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">流水线给方向</div>
+
+                  <div class="impact-cell-sub">先分析素材，再给选题建议。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">1~2h</div>
+
+                <div class="impact-metric-label">从原始素材到成片</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">长跑看起来像卡死</div>
+
+                  <div class="impact-cell-sub">渲染十分钟，屏幕上一个动静都没有。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">进度通过 WebSocket 推送</div>
+
+                  <div class="impact-cell-sub">每个 stage 都往浏览器里报进度。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">80+</div>
+
+                <div class="impact-metric-label">个流水线背后的后端模块</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>业务侧会发生什么变化</h3>
+
+            <p>同一回路的放大视图——内容日历今天要付出什么、流水线做了什么、以及更新节奏变成什么样。</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                痛点</div>
+
+              <h3 class="impact-card-title">
+
+                地方是产品，但卖东西的是视频</h3>
+
+              <ul class="impact-card-list">
+
+                <li>选题、写脚本、录配音、排图、压字幕、导出——6 道工序过去都归一个人一个下午。</li>
+
+                <li>生意握有素材和场地，却因为剪辑是瓶颈，最后什么也没发出去。</li>
+
+                <li>每条都手工做，周更就做不到；账号于是沉默一个月，再重启。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">6</div>
+
+                <div class="impact-card-metric-label">道过去归一个人做的工序</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                方案</div>
+
+              <h3 class="impact-card-title">
+
+                手艺交给流水线，角度留给人</h3>
+
+              <ul class="impact-card-list">
+
+                <li>先分析素材、给 2~3 个选题方向——真正需要判断的那一步，交给最懂这个地方的人。</li>
+
+                <li>文案、配音、图序、字幕全部作为流水线 stage 跑，新视频是一次运行而不是一个项目。</li>
+
+                <li>每个 stage 通过 WebSocket 报进度，长跑是看得见的，而不是不明所以。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">13</div>
+
+                <div class="impact-card-metric-label">仅 pipeline 层就有的模块数</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                价值</div>
+
+              <h3 class="impact-card-title">
+
+                从季度更新变成周更</h3>
+
+              <ul class="impact-card-list">
+
+                <li>新素材进、成片出，周转以小时计，不再以一个下午计。</li>
+
+                <li>真正值钱的编辑判断——选哪个角度、哪个季节、哪个活动——仍然由人来做，也仍然留在本地。</li>
+
+                <li>全部跑在生意自己的部署上：素材库和生成的成片都不出机器。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">1~2h</div>
+
+                <div class="impact-card-metric-label">素材进到成片出</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/tourism-video.svg" alt="文旅短视频流水线架构：素材库进入，选题与分镜规划，文案撰写，配音生成，素材匹配，剪辑与导出，进度实时推送到浏览器" width="900" height="520" loading="lazy">
+
+        <figcaption>从一个照片目录到一条能发的视频，中间六道工序</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">素材分析</div><div class="proj-feat-desc">先评估照片质量，给出 2~3 个选题方向，而不是丢一张白纸给你。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">文案与配音</div><div class="proj-feat-desc">脚本和配音作为流水线 stage 生成，含段落与时长的规划。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">字幕规范</div><div class="proj-feat-desc">字幕按写下来的标准走，标准与流程参考文档放在一起维护。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">实时进度</div><div class="proj-feat-desc">每个 stage 通过 WebSocket 上报，长跑看得见，而不是一片沉默。</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/tourism-video.gif" type="image/gif">
+
+            <img src="/assets/demos/tourism-video.svg" alt="文旅短视频流水线运行演示" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>文旅短视频流水线 —— 一次运行：素材、选题、脚本、配音、成片</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">6 个业务 stage：选题、分镜、文案、配音、素材、剪辑</li>
+
+        <li data-reveal="rise" style="--i:1;">1~2 小时完成从原始素材到成片</li>
+
+        <li data-reveal="rise" style="--i:2;">80+ 后端模块，分布在 pipeline / media / api / ai 各层</li>
+
+        <li data-reveal="rise" style="--i:3;">FastAPI 后端 + WebSocket 进度推送</li>
+
+        <li data-reveal="rise" style="--i:4;">零构建的原生 JavaScript 前端</li>
+
+        <li data-reveal="rise" style="--i:5;">素材库与生成的成片留在业务自己的部署上</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">速览</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>内部所有</dd>
+
+          <dt>category</dt><dd>content</dd>
+
+          <dt>source</dt><dd>内部构建</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">技术栈</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>python</span><span>fastapi</span></span>
+
+          <span class="pill sep><span>websocket</span><span>vanilla-js</span></span>
+
+          <span class="pill sep><span>tts</span><span>ffmpeg</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## 其它项目</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/zh/projects/fde-clarify/">→ FDE Clarify</a></li>
+
+          <li><a href="/zh/projects/recruiting-coach/">→ Recruiting Coach</a></li>
+
+          <li><a href="/zh/projects/vidslice/">→ VidSlice</a></li>
+
+          <li><a href="/zh/projects/opencut002/">→ OpenCut v3</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>由 echocc00 构建和维护</span><span>上海</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/zh/">首页</a>
+
+      <a href="/zh/projects/">项目</a>
+
+
+      <a href="/zh/now/" >现在</a>
+
+
+      <a href="/zh/uses/" >工具</a>
+
+
+      <a href="/zh/colophon/" >版权页</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>

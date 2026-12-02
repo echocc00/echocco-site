@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>Tourism Video Pipeline — Material-to-video pipeline for tourism brands — echocc00</title>
+
+<meta name="description" content="A fully automatic short-video line for tourism businesses: hand it the photos you already have, get back a vertical video with voice-over and subtitles...">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/projects/tourism-video/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/tourism-video/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/tourism-video/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/projects/tourism-video/">
+
+<meta property="og:title" content="Tourism Video Pipeline — Material-to-video pipeline for tourism brands — echocc00">
+
+<meta property="og:description" content="A fully automatic short-video line for tourism businesses: hand it the photos you already have, get back a vertical video with voice-over and subtitles...">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/tourism-video.png">
+
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="Tourism Video Pipeline — Material-to-video pipeline for tourism brands — echocc00">
+
+<meta name="twitter:description" content="A fully automatic short-video line for tourism businesses: hand it the photos you already have, get back a vertical video with voice-over and subtitles...">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/tourism-video.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/">home</a>
+
+      <a class="nav-link active" href="/projects/">projects</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/zh/projects/tourism-video/" class="" hreflang="zh-CN">中文</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--tourismvideo">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /projects/tourism-video/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">Tourism Video Pipeline</h1>
+
+    <p class="proj-tagline">Material-to-video pipeline for tourism brands</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>proprietary</span>
+
+      <span class="dot"></span>
+
+      internal build
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>Tourism Video Pipeline turns a folder of material photos into a posted short video without anyone opening an editor. Material goes in; the pipeline analyses the photos and proposes two or three topic directions, a direction is chosen, the copy is written, the voice-over is generated, images are sequenced and subtitles are burned in. Six business stages do that work - topic, storyboard, copywriting, voice, material, editing - sitting on a FastAPI backend that streams stage-by-stage progress over WebSocket, with a zero-build vanilla JavaScript front end on top. The target audience is deliberately narrow: homestays, scenic spots and mountain resorts that need to post regularly on short-video platforms but have neither a shooting team nor an editing team.</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">Product impact</span>
+
+            <h2>Pain → Solution → Value</h2>
+
+            <p>A tourism business already owns the hardest asset - the location, the rooms, the view - and then loses it at the last step, because turning photos into a video is somebody's whole afternoon. This pipeline is aimed at exactly that gap, and at nothing else.</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">The material exists, the video does not</div>
+
+                  <div class="impact-cell-sub">Photos are shot. Nobody cuts them.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Material straight to finished cut</div>
+
+                  <div class="impact-cell-sub">Six stages, no human editing pass.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">6</div>
+
+                <div class="impact-metric-label">Business stages from topic to edit</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">Each video costs an afternoon</div>
+
+                  <div class="impact-cell-sub">Manual editing does not survive a weekly cadence.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">The pipeline proposes the angle</div>
+
+                  <div class="impact-cell-sub">Material analysis suggests the topic directions.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">1~2h</div>
+
+                <div class="impact-metric-label">From raw material to a finished video</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Pain</div>
+
+                  <div class="impact-cell-text">A long run looks like a hang</div>
+
+                  <div class="impact-cell-sub">Ten minutes of rendering with no visible progress.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">Solution</div>
+
+                  <div class="impact-cell-text">Progress pushed over WebSocket</div>
+
+                  <div class="impact-cell-sub">Every stage reports into the browser live.</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">80+</div>
+
+                <div class="impact-metric-label">Backend modules behind the pipeline</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>What changes for the business</h3>
+
+            <p>The same loop, one column at a time - what the content calendar costs today, what the pipeline does about it, and what the posting rhythm becomes.</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                Pain</div>
+
+              <h3 class="impact-card-title">
+
+                The place is the product, but the video is what sells it</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Six steps - pick a topic, write the script, record the voice-over, sequence the photos, burn the subtitles, export - used to belong to one person and one afternoon.</li>
+
+                <li>The business owns the material and the location, and still ends up posting nothing because editing is the bottleneck.</li>
+
+                <li>A weekly posting cadence is impossible when every video is manual, so the account goes quiet for a month and then restarts.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">6</div>
+
+                <div class="impact-card-metric-label">Steps that used to belong to one person</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                Solution</div>
+
+              <h3 class="impact-card-title">
+
+                The pipeline does the craft; the owner picks the angle</h3>
+
+              <ul class="impact-card-list">
+
+                <li>Material analysis proposes two or three topic directions first - the judgement call stays with the person who knows the place.</li>
+
+                <li>Copy, voice-over, sequencing and subtitles all run as pipeline stages, so a new video is a run rather than a project.</li>
+
+                <li>Stage-by-stage progress is pushed over WebSocket, so a long render is watchable instead of mysterious.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">13</div>
+
+                <div class="impact-card-metric-label">Modules in the pipeline layer alone</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                Value</div>
+
+              <h3 class="impact-card-title">
+
+                A weekly posting rhythm instead of a quarterly one</h3>
+
+              <ul class="impact-card-list">
+
+                <li>New material in, finished vertical video out - the turnaround is measured in hours, not afternoons.</li>
+
+                <li>The editorial judgement that actually matters - which angle, which season, which offer - stays human and stays local.</li>
+
+                <li>Everything runs on the business's own deployment: the material library and the generated files never leave the machine.</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">1~2h</div>
+
+                <div class="impact-card-metric-label">Material in, finished video out</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/tourism-video.svg" alt="Tourism Video Pipeline architecture: material library in, topic and storyboard planning, copywriting, voice generation, material matching, editing and export, with progress streamed to the browser" width="900" height="520" loading="lazy">
+
+        <figcaption>Six stages between a photo folder and a posted video</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">Material analysis</div><div class="proj-feat-desc">Photos are assessed and two or three topic directions are proposed instead of a blank page.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">Copy and voice</div><div class="proj-feat-desc">Script and voice-over are generated as pipeline stages, with segment and duration planning.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">Subtitle standards</div><div class="proj-feat-desc">Subtitles follow a written standard, with a subtitle specification kept alongside the workflow reference.</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">Live progress</div><div class="proj-feat-desc">Every stage reports over WebSocket, so a long run is visible rather than silent.</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/tourism-video.gif" type="image/gif">
+
+            <img src="/assets/demos/tourism-video.svg" alt="Tourism Video Pipeline runtime demo" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>Tourism Video Pipeline - one run: material, topic, script, voice, cut</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">6 business stages: topic, storyboard, copywriting, voice, material, editing</li>
+
+        <li data-reveal="rise" style="--i:1;">1-2 hours from raw material to a finished video</li>
+
+        <li data-reveal="rise" style="--i:2;">80+ backend modules across pipeline, media, api and ai layers</li>
+
+        <li data-reveal="rise" style="--i:3;">FastAPI backend with WebSocket progress streaming</li>
+
+        <li data-reveal="rise" style="--i:4;">Zero-build vanilla JavaScript front end</li>
+
+        <li data-reveal="rise" style="--i:5;">Material library and generated files stay on the business's own deployment</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">at a glance</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>proprietary</dd>
+
+          <dt>category</dt><dd>content</dd>
+
+          <dt>source</dt><dd>internal build</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">stack</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>python</span><span>fastapi</span></span>
+
+          <span class="pill sep><span>websocket</span><span>vanilla-js</span></span>
+
+          <span class="pill sep><span>tts</span><span>ffmpeg</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## more from me</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/projects/fde-clarify/">→ FDE Clarify</a></li>
+
+          <li><a href="/projects/recruiting-coach/">→ Recruiting Coach</a></li>
+
+          <li><a href="/projects/vidslice/">→ VidSlice</a></li>
+
+          <li><a href="/projects/opencut002/">→ OpenCut v3</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>Built and maintained by echocc00</span><span>Shanghai</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/">home</a>
+
+      <a href="/projects/">projects</a>
+
+
+      <a href="/now/" >now</a>
+
+
+      <a href="/uses/" >uses</a>
+
+
+      <a href="/colophon/" >colophon</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>

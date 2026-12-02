@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+
+<title>开发资产工作台 — 把每个项目的教训变成下一个项目的起点 — echocc00</title>
+
+<meta name="description" content="AI 开发资产工作台——拆、给、验、固：方法、决策与教训以带版本的资产存放，只有真正被引用过、并且被人反驳过，才允许往上升级。">
+
+<meta name="theme-color" content="#08090a">
+
+<link rel="canonical" href="https://www.echocco.com/zh/projects/asset-workbench/">
+
+<link rel="alternate" hreflang="en" href="https://www.echocco.com/projects/asset-workbench/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://www.echocco.com/zh/projects/asset-workbench/">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url" content="https://www.echocco.com/zh/projects/asset-workbench/">
+
+<meta property="og:title" content="开发资产工作台 — 把每个项目的教训变成下一个项目的起点 — echocc00">
+
+<meta property="og:description" content="AI 开发资产工作台——拆、给、验、固：方法、决策与教训以带版本的资产存放，只有真正被引用过、并且被人反驳过，才允许往上升级。">
+
+<meta property="og:image" content="https://www.echocco.com/assets/og/asset-workbench.png">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="开发资产工作台 — 把每个项目的教训变成下一个项目的起点 — echocc00">
+
+<meta name="twitter:description" content="AI 开发资产工作台——拆、给、验、固：方法、决策与教训以带版本的资产存放，只有真正被引用过、并且被人反驳过，才允许往上升级。">
+
+<meta name="twitter:image" content="https://www.echocco.com/assets/og/asset-workbench.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
+
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
+<link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
+
+
+
+<style id="design-focus-ring">
+/* Focus ring — stated per page so keyboard focus is visible even if the
+   stylesheet is slow or blocked. currentColor keeps the colour in the
+   token layer; main.css states the accent ring, which wins the cascade. */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav glass">
+
+  <div class="shell nav-inner">
+
+    <a class="nav-brand" href="/zh/"><span class="prompt">$</span> echocc00<span class="cursor">_</span></a>
+
+    <div class="nav-menu">
+
+      <a class="nav-link " href="/zh/">首页</a>
+
+      <a class="nav-link active" href="/zh/projects/">项目</a>
+
+
+
+      <span class="lang-switch">
+
+        <a href="/projects/asset-workbench/" class="active" hreflang="en">EN</a>
+
+      </span>
+
+      <a class="nav-cta" href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<main id="main">
+
+<header class="proj-hero proj-hero--assetworkbench">
+
+  <canvas class="ambient-strands-canvas" data-count="50" data-link-dist="80" data-speed="0.5" data-max-lines="400" style="opacity:0.15;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <div class="shell">
+
+    <div class="proj-prompt"><span style="color:var(--accent-green);">$</span> <span class="path">cd /zh/projects/asset-workbench/</span></div>
+
+    <h1 class="proj-title hero-reveal-in">开发资产工作台</h1>
+
+    <p class="proj-tagline">把每个项目的教训变成下一个项目的起点</p>
+
+    <div class="proj-meta-bar">
+
+      <span class="proj-ver">v0.x</span>
+
+      <span class="dot"></span>
+
+      <span>内部所有</span>
+
+      <span class="dot"></span>
+
+      内部构建
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<section class="proj-body">
+
+  <div class="shell proj-layout">
+
+    <article class="proj-main" data-reveal="rise">
+
+      <h2 class="proj-h2" data-reveal="curtain">## overview</h2>
+
+      <div class="proj-desc"><p>工作台存四类东西——方法资产、决策、证据与教训——并让它们沿着一架梯子往上走。一条教训先是草稿；五个字段填齐后才成为候选；只有被真实项目引用过、并且由人补上一条反例，才升到已验证那一档。没有任何东西会被自动升级——一个从没被人反驳过的方法不是方法，只是意见。在存储之上是 5 个 agent 技能——复盘、拆解、调研、任务、交付——每一个都是流程而不是提示词；再往外是一个带 11 个工具的 MCP 服务，任何 agent 都能往同一个存储里写；最外面是 Next.js 面板，底下是 Drizzle 与 SQLite，并带向量检索。</p></div>
+
+
+
+        <section class="impact-section" data-reveal>
+
+          <header class="impact-head">
+
+            <span class="impact-eyebrow">产品价值</span>
+
+            <h2>痛点 → 方案 → 价值</h2>
+
+            <p>每个团队都经历过同一件事：一次很贵的教训，只学了一次，写在了一个再也没人打开的聊天记录里。工作台把这当成一个资产管理问题——教训有生命周期、有升级规则、有能被搜到的地方，而不是一件指望有人记得的习惯。</p>
+
+          </header>
+
+
+
+          <!-- ============ A. Impact Rows (compact horizontal flow) ============ -->
+
+          <div class="impact-rows" role="list" data-reveal-stagger>
+
+            <!-- Row 1 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">教训死在聊天记录里</div>
+
+                  <div class="impact-cell-sub">修法只找过一次，然后就忘了。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">有梯子的资产</div>
+
+                  <div class="impact-cell-sub">草稿 → 候选 → 已验证，只能靠引用升。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">L1→L4</div>
+
+                <div class="impact-metric-label">带人工反例闸门的升级梯子</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">换个项目，同样的问题</div>
+
+                  <div class="impact-cell-sub">答案其实早就有了。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">在存储上做检索</div>
+
+                  <div class="impact-cell-sub">跨方法与决策做向量检索。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">57</div>
+
+                <div class="impact-metric-label">条覆盖存储与工作流的测试用例</div>
+
+              </div>
+
+            </div>
+
+            <!-- Row 3 -->
+
+            <div class="impact-row" role="listitem">
+
+              <div class="impact-cell impact-cell--pain">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">痛点</div>
+
+                  <div class="impact-cell-text">每个 agent 都记自己的笔记</div>
+
+                  <div class="impact-cell-sub">会话之间没有共享记忆。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-cell impact-cell--solution">
+
+                <div class="impact-cell-icon" aria-hidden="true">
+
+                  <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+
+                </div>
+
+                <div class="impact-cell-body">
+
+                  <div class="impact-cell-label">方案</div>
+
+                  <div class="impact-cell-text">一个存储，很多 agent</div>
+
+                  <div class="impact-cell-sub">11 个 MCP 工具读写同一处。</div>
+
+                </div>
+
+              </div>
+
+              <span class="impact-row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+              <div class="impact-metric">
+
+                <div class="impact-metric-value">11</div>
+
+                <div class="impact-metric-label">个读写资产的 MCP 工具</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- ============ B. Impact Columns (large visual cards) ============ -->
+
+          <div class="impact-columns-head">
+
+            <h3>团队会发生什么变化</h3>
+
+            <p>同一回路的放大视图——散落的知识长什么样、存储做了什么、以及新项目能继承什么。</p>
+
+          </div>
+
+
+
+          <div class="impact-grid" data-reveal-stagger>
+
+            <!-- pain card -->
+
+            <div class="impact-card impact-card--pain">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-pain">
+
+                痛点</div>
+
+              <h3 class="impact-card-title">
+
+                散着、没有版本、没有验证</h3>
+
+              <ul class="impact-card-list">
+
+                <li>四类知识——方法、决策、证据、教训——散在四个地方：一份文档、一个群、一张工单，和某个人脑子里。</li>
+
+                <li>它们都没有版本，所以方法改了之后，没法跟被替换掉的那版做比较。</li>
+
+                <li>它们都不带证据，所以没人说得清哪一条真正被项目检验过。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">4</div>
+
+                <div class="impact-card-metric-label">类原本各自为政的知识</div>
+
+              </div>
+
+            </div>
+
+            <!-- solution card -->
+
+            <div class="impact-card impact-card--solution">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 9.5 10.5M17.5 7.5 14.5 10.5M6.5 16.5 9.5 13.5M17.5 16.5 14.5 13.5"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-solution">
+
+                方案</div>
+
+              <h3 class="impact-card-title">
+
+                一个存储，一架梯子，而不是一堆文件</h3>
+
+              <ul class="impact-card-list">
+
+                <li>5 个技能——复盘、拆解、调研、任务、交付——都是步骤与产出格式都定死的流程，不是等临场发挥的提示词。</li>
+
+                <li>梯子写在代码里：草稿缺字段升不了候选，没有引用加人工反例也升不到已验证。</li>
+
+                <li>MCP 服务给任何 agent 11 个工具往同一个存储里写，于是 agent 的产出变成了团队的资产，而不是又一条聊天记录。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">5</div>
+
+                <div class="impact-card-metric-label">个技能，每一个都是流程而不是提示词</div>
+
+              </div>
+
+            </div>
+
+            <!-- value card -->
+
+            <div class="impact-card impact-card--value">
+
+              <div class="impact-card-art" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"><path d="M12 14l4-6"/><circle cx="12" cy="14" r="9"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>
+
+              </div>
+
+              <div class="impact-card-tag impact-tag impact-tag-value">
+
+                价值</div>
+
+              <h3 class="impact-card-title">
+
+                下一个项目从上一个项目的终点起步</h3>
+
+              <ul class="impact-card-list">
+
+                <li>新项目开工时先检索与之相关的已验证资产，而不是把同一个坑再踩一遍。</li>
+
+                <li>一次升级本身就是证据——它带着引用与反例一起被存下来。</li>
+
+                <li>没有真实使用兜底的东西升不到梯子顶端，所以这个存储保持可信，而不只是保持大。</li>
+
+              </ul>
+
+              <div class="impact-card-metric">
+
+                <div class="impact-card-metric-value">0</div>
+
+                <div class="impact-card-metric-label">条未经引用或反例就被升级的资产</div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## architecture</h2>
+
+      <figure class="proj-figure">
+
+        <img src="/assets/diagrams/asset-workbench.svg" alt="开发资产工作台架构：复盘、拆解、调研、任务四个 agent 技能接入带 11 个工具的 MCP 服务，写入由方法资产、决策、证据与教训组成并按四级升级梯子组织的存储，再经向量检索回到面板" width="900" height="520" loading="lazy">
+
+        <figcaption>没有真实使用兜底的东西，升不上去</figcaption>
+
+      </figure>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## capabilities</h2>
+
+      <div class="proj-features">
+
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:0;"><div class="proj-feat-title">5 个 agent 技能</div><div class="proj-feat-desc">复盘、拆解、调研、任务、交付——每个都是步骤与产出格式都定死的流程。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:1;"><div class="proj-feat-title">MCP 写入通路</div><div class="proj-feat-desc">11 个工具让任何 agent 把教训、拆解或证据清单写进同一个存储。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:2;"><div class="proj-feat-title">升级梯子</div><div class="proj-feat-desc">从 L1 草稿到 L4 已验证，升级必须先有引用、再有人的反例。</div></div>
+
+        <div class="proj-feat tilt" data-reveal="rise" style="--i:3;"><div class="proj-feat-title">检索</div><div class="proj-feat-desc">跨方法、决策与教训做向量检索，让 agent 从已知的东西开始，而不是从零开始。</div></div>
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## screenshots</h2>
+
+      <div class="proj-screenshots">
+
+        <figure class="demo-frame" data-reveal="image" data-parallax="0.08">
+
+          <picture>
+
+            <source srcset="/assets/demos/asset-workbench.gif" type="image/gif">
+
+            <img src="/assets/demos/asset-workbench.svg" alt="开发资产工作台运行演示" width="800" height="450" loading="lazy">
+
+          </picture>
+
+          <figcaption>开发资产工作台 —— 一次闭环：拆解、写教训、被引用、升级</figcaption>
+
+        </figure>
+
+      </div>
+
+
+
+      <h2 class="proj-h2" data-reveal="curtain">## metrics</h2>
+
+      <ul class="proj-metrics">
+
+
+        <li data-reveal="rise" style="--i:0;">5 个 agent 技能，每一个都是流程而不是提示词</li>
+
+        <li data-reveal="rise" style="--i:1;">11 个读写资产的 MCP 工具</li>
+
+        <li data-reveal="rise" style="--i:2;">57 条覆盖存储、梯子与工作流的测试用例</li>
+
+        <li data-reveal="rise" style="--i:3;">L1 草稿到 L4 已验证，升级需要引用 + 人工反例</li>
+
+        <li data-reveal="rise" style="--i:4;">4 类资产：方法、决策、证据、教训</li>
+
+        <li data-reveal="rise" style="--i:5;">Next.js 面板 + Drizzle/SQLite + 向量检索</li>
+      </ul>
+
+    </article>
+
+
+
+    <aside class="proj-side">
+
+      <div class="side-block">
+
+        <div class="side-title">速览</div>
+
+        <dl>
+
+          <dt>version</dt><dd>v0.x</dd>
+
+          <dt>license</dt><dd>内部所有</dd>
+
+          <dt>category</dt><dd>workflow</dd>
+
+          <dt>source</dt><dd>内部构建</dd>
+
+        </dl>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">技术栈</div>
+
+        <div class="side-list">
+
+
+          <span class="pill sep><span>typescript</span><span>next.js</span></span>
+
+          <span class="pill sep><span>drizzle</span><span>sqlite</span></span>
+
+          <span class="pill sep><span>mcp</span><span>vector</span></span>
+        </div>
+
+      </div>
+
+      <div class="side-block">
+
+        <div class="side-title">## 其它项目</div>
+
+        <ul class="side-more">
+
+
+          <li><a href="/zh/projects/fde-clarify/">→ FDE Clarify</a></li>
+
+          <li><a href="/zh/projects/recruiting-coach/">→ Recruiting Coach</a></li>
+
+          <li><a href="/zh/projects/netsage/">→ NetSage</a></li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+</main>
+
+<script defer src="/assets/js/motion.js?v=84037dfb"></script>
+
+<script defer src="/assets/webgl/strands.js?v=6fa7d917"></script>
+
+<script defer src="/assets/js/sw-register.js?v=f4007e66"></script>
+
+<footer class="footer">
+
+  <div class="shell footer-row">
+
+    <div class="sep"><span>由 echocc00 构建和维护</span><span>上海</span><span>2026</span></div>
+
+    <div class="footer-meta">
+
+      <a href="/zh/">首页</a>
+
+      <a href="/zh/projects/">项目</a>
+
+
+      <a href="/zh/now/" >现在</a>
+
+
+      <a href="/zh/uses/" >工具</a>
+
+
+      <a href="/zh/colophon/" >版权页</a>
+
+
+
+      <a href="mailto:286043314+echocc00@users.noreply.github.com">286043314+echocc00@users.noreply.github.com</a>
+
+      <a href="https://github.com/echocc00" rel="noopener" target="_blank">github ↗</a>
+
+      <span>Apache-2.0</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  <script src="/assets/js/count-up.js?v=af543311" defer></script>
+<script src="/assets/js/hero-anim.js?v=156092a2" defer></script>
+
+</body>
+
+</html>

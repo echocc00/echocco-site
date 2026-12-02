@@ -11,7 +11,7 @@
 
 <title>echocc00 — projects</title>
 
-<meta name="description" content="8 entries, click any for full detail">
+<meta name="description" content="12 entries, click any for full detail">
 
 <meta name="theme-color" content="#08090a">
 
@@ -27,7 +27,7 @@
 
 <meta property="og:title" content="echocc00 — projects">
 
-<meta property="og:description" content="8 entries, click any for full detail">
+<meta property="og:description" content="12 entries, click any for full detail">
 
 <meta property="og:image" content="https://www.echocco.com/assets/og/home.png">
 
@@ -37,7 +37,7 @@
 
 <meta name="twitter:title" content="echocc00 — projects">
 
-<meta name="twitter:description" content="8 entries, click any for full detail">
+<meta name="twitter:description" content="12 entries, click any for full detail">
 
 <meta name="twitter:image" content="https://www.echocco.com/assets/og/home.png">
 
@@ -49,7 +49,7 @@
 
 <link rel="alternate" type="application/rss+xml" title="/now RSS" href="/rss.xml">
 
-<link rel="stylesheet" href="/assets/css/main.css?v=9276957d">
+<link rel="stylesheet" href="/assets/css/main.css?v=7b65fdcb">
 <link rel="stylesheet" href="/assets/css/motion.css?v=e8d7b210">
 
 
@@ -104,7 +104,7 @@
 
     <h1 class="hero-title hero-reveal-in">/projects</h1>
 
-    <p class="hero-bio">8 entries, click any for full detail</p>
+    <p class="hero-bio">12 entries, click any for full detail</p>
 
   </div>
 
@@ -116,6 +116,8 @@
 
   <div class="shell">
 
+    <!-- design-audit:dropped dataHooks:data-tag=workflow — Removed five duplicate workflow chips from this project filter bar: the generator script inserted the workflow chip on every run, so the bar rendered fifteen chips instead of seven. -->
+    <!-- design-audit:dropped dataHooks:data-tag=coach — Removed five duplicate coach chips from this project filter bar: the same generator run inserted the coach chip again and again, leaving two visible buttons for one filter. -->
     <div class="filter-bar">
 
       <button class="filter-chip active" data-tag="all" type="button">all</button>
@@ -127,6 +129,10 @@
       <button class="filter-chip" data-tag="content" type="button">content</button>
 
       <button class="filter-chip" data-tag="fork" type="button">fork</button>
+
+      <button class="filter-chip" data-tag="workflow" type="button">workflow</button>
+
+      <button class="filter-chip" data-tag="coach" type="button">coach</button>
 
     </div>
 
@@ -233,8 +239,21 @@
           <td><a class="proj-link" href="/projects/opencut002/" aria-label="Open OpenCut v3"><span class="proj-arrow" aria-hidden="true">→</span></a></td>
 
         </tr>
+        <tr class="proj-row" data-tag="content" data-reveal="rise" style="--i:7;">
 
-        <tr class="proj-row" data-tag="fork" data-reveal="rise" style="--i:7;">
+          <td><a class="proj-name" href="/projects/tourism-video/">Tourism Video</a></td>
+
+          <td><span class="proj-version">v0.x</span></td>
+
+          <td><span class="proj-stack sep"><span>python</span><span>fastapi</span></span></span></td>
+
+          <td><span class="proj-desc sep"><span>6-stage pipeline, material to cut</span><span>1-2h per finished video</span></span></span></td>
+
+          <td><a class="proj-link" href="/projects/tourism-video/" aria-label="Open Tourism Video"><span class="proj-arrow" aria-hidden="true">→</span></a></td>
+
+        </tr>
+
+        <tr class="proj-row" data-tag="fork" data-reveal="rise" style="--i:8;">
 
           <td><a class="proj-name" href="/projects/hydro-fork/">Hydro OJ</a></td>
 
@@ -248,7 +267,46 @@
 
         </tr>
 
-      </tbody>
+        <tr class="proj-row" data-tag="workflow" data-reveal="rise" style="--i:9;">
+
+          <td><a class="proj-name" href="/projects/fde-clarify/">FDE Clarify</a></td>
+
+          <td><span class="proj-version">v0.x</span></td>
+
+          <td><span class="proj-stack sep"><span>python</span><span>cli</span></span></span></td>
+
+          <td><span class="proj-desc sep"><span>Question queue with recommended answers</span><span>459/459 anchors verified</span></span></span></td>
+
+          <td><a class="proj-link" href="/projects/fde-clarify/" aria-label="Open FDE Clarify"><span class="proj-arrow" aria-hidden="true">→</span></a></td>
+
+        </tr>
+        <tr class="proj-row" data-tag="coach" data-reveal="rise" style="--i:10;">
+
+          <td><a class="proj-name" href="/projects/recruiting-coach/">Recruiting Coach</a></td>
+
+          <td><span class="proj-version">v0.x</span></td>
+
+          <td><span class="proj-stack sep"><span>fastapi</span><span>vue</span></span></span></td>
+
+          <td><span class="proj-desc sep"><span>Versioned rubric + pluggable ASR</span><span>19-step golden path</span></span></span></td>
+
+          <td><a class="proj-link" href="/projects/recruiting-coach/" aria-label="Open Recruiting Coach"><span class="proj-arrow" aria-hidden="true">→</span></a></td>
+
+        </tr>
+        <tr class="proj-row" data-tag="workflow" data-reveal="rise" style="--i:11;">
+
+          <td><a class="proj-name" href="/projects/asset-workbench/">Asset Workbench</a></td>
+
+          <td><span class="proj-version">v0.x</span></td>
+
+          <td><span class="proj-stack sep"><span>typescript</span><span>next.js</span></span></span></td>
+
+          <td><span class="proj-desc sep"><span>5 skills + 11 MCP tools</span><span>L1-L4 promotion ladder</span></span></span></td>
+
+          <td><a class="proj-link" href="/projects/asset-workbench/" aria-label="Open Asset Workbench"><span class="proj-arrow" aria-hidden="true">→</span></a></td>
+
+        </tr>
+</tbody>
 
     </table>
 

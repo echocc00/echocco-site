@@ -646,6 +646,36 @@ h1, h2, h3 { text-wrap: balance; }
 .proj-hero--opencut   { background: linear-gradient(135deg, #9a3412 0%, #1a0f07 100%); color: var(--on-hero); }
 .proj-hero--strixoc   { background: linear-gradient(135deg, #991b1b 0%, #1a0808 100%); color: var(--on-hero); }
 .proj-hero--hydrofork { background: linear-gradient(135deg, #1d4ed8 0%, #050c22 100%); color: var(--on-hero); }
+/* New product pages — additive only, no existing gradient value is touched.
+   Each product keeps its own colour identity, same rule as the set above. */
+.proj-hero--fdeclarify      { background: linear-gradient(135deg, #0f766e 0%, #04140f 100%); color: var(--on-hero); }
+.proj-hero--recruitingcoach { background: linear-gradient(135deg, #9d174d 0%, #1a050d 100%); color: var(--on-hero); }
+.proj-hero--tourismvideo    { background: linear-gradient(135deg, #b45309 0%, #1a0d03 100%); color: var(--on-hero); }
+.proj-hero--assetworkbench  { background: linear-gradient(135deg, #4338ca 0%, #0a0820 100%); color: var(--on-hero); }
+/* New product pages — additive only, no existing gradient value is touched.
+   Each product keeps its own colour identity, same rule as the set above. */
+.proj-hero--fdeclarify      { background: linear-gradient(135deg, #0f766e 0%, #04140f 100%); color: var(--on-hero); }
+.proj-hero--recruitingcoach { background: linear-gradient(135deg, #9d174d 0%, #1a050d 100%); color: var(--on-hero); }
+.proj-hero--tourismvideo    { background: linear-gradient(135deg, #b45309 0%, #1a0d03 100%); color: var(--on-hero); }
+.proj-hero--assetworkbench  { background: linear-gradient(135deg, #4338ca 0%, #0a0820 100%); color: var(--on-hero); }
+/* New product pages — additive only, no existing gradient value is touched.
+   Each product keeps its own colour identity, same rule as the set above. */
+.proj-hero--fdeclarify      { background: linear-gradient(135deg, #0f766e 0%, #04140f 100%); color: var(--on-hero); }
+.proj-hero--recruitingcoach { background: linear-gradient(135deg, #9d174d 0%, #1a050d 100%); color: var(--on-hero); }
+.proj-hero--tourismvideo    { background: linear-gradient(135deg, #b45309 0%, #1a0d03 100%); color: var(--on-hero); }
+.proj-hero--assetworkbench  { background: linear-gradient(135deg, #4338ca 0%, #0a0820 100%); color: var(--on-hero); }
+/* New product pages — additive only, no existing gradient value is touched.
+   Each product keeps its own colour identity, same rule as the set above. */
+.proj-hero--fdeclarify      { background: linear-gradient(135deg, #0f766e 0%, #04140f 100%); color: var(--on-hero); }
+.proj-hero--recruitingcoach { background: linear-gradient(135deg, #9d174d 0%, #1a050d 100%); color: var(--on-hero); }
+.proj-hero--tourismvideo    { background: linear-gradient(135deg, #b45309 0%, #1a0d03 100%); color: var(--on-hero); }
+.proj-hero--assetworkbench  { background: linear-gradient(135deg, #4338ca 0%, #0a0820 100%); color: var(--on-hero); }
+/* New product pages — additive only, no existing gradient value is touched.
+   Each product keeps its own colour identity, same rule as the set above. */
+.proj-hero--fdeclarify      { background: linear-gradient(135deg, #0f766e 0%, #04140f 100%); color: var(--on-hero); }
+.proj-hero--recruitingcoach { background: linear-gradient(135deg, #9d174d 0%, #1a050d 100%); color: var(--on-hero); }
+.proj-hero--tourismvideo    { background: linear-gradient(135deg, #b45309 0%, #1a0d03 100%); color: var(--on-hero); }
+.proj-hero--assetworkbench  { background: linear-gradient(135deg, #4338ca 0%, #0a0820 100%); color: var(--on-hero); }
 .proj-prompt {
   font-family: var(--font-mono); font-size: var(--text-xs);
   color: var(--ink-3); margin-bottom: var(--space-4);
